@@ -11,6 +11,7 @@
     sanction_end: '#be123c',
     voice: '#0d9488',
     coverage: 'var(--color-error)',
+    reminder: '#7c3aed',
   };
 
   export type CalendarView = 'day' | 'twodays' | 'week' | 'month' | 'agenda';
