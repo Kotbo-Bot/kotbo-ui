@@ -882,6 +882,11 @@
   .cal-row--head {
     border-bottom: 1px solid var(--color-outline-variant, var(--outline-variant));
     flex-shrink: 0;
+    /* Même gouttière que la grille horaire qui défile : sans elle, la barre de
+       défilement rétrécit les colonnes du bas seulement et les traits des jours
+       ne tombent plus en face de ceux des heures. */
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
   }
 
   .cal-row--relative {
@@ -892,6 +897,7 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   .cal-hours-gutter {
@@ -937,7 +943,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 3px;
     background: var(--color-primary, var(--primary-color));
   }
