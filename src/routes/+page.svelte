@@ -50,11 +50,13 @@
     fmtNumber,
   } from '#lib/analytics';
 
-  let dark = $state(false);
+  let dark = $state(typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches);
   let activeTab = $state('analytics');
 
   function toggleTheme() {
     dark = !dark;
+    // data-theme explicite : la feuille de style suit aussi prefers-color-scheme, la classe seule ne suffit pas
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.documentElement.classList.toggle('dark', dark);
   }
 
