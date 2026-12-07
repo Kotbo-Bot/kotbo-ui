@@ -89,6 +89,8 @@ Pour que les tests unitaires (`bun test`) et utilitaires TypeScript fonctionnent
 | `@kotbo/ui` | `@kotbo/ui/actions/portal` | `portal` |
 | `@kotbo/ui` | `@kotbo/ui/actions/dialogFocus` | `dialogFocus`, `type DialogFocusOptions` |
 | `@kotbo/ui` | `@kotbo/ui/actions/scrollLock` | `lockBodyScroll`, `unlockBodyScroll`, `scrollLock` |
+| `@kotbo/ui` | `@kotbo/ui/actions/tooltip` | `tooltips` |
+| `@kotbo/ui` | `@kotbo/ui/actions/floatingPanel` | `floatingPanel`, `type FloatingPanelOptions` |
 | `@kotbo/ui` | `@kotbo/ui/utils/pausableTimers` | `PausableTimers` |
 | `@kotbo/ui` | `@kotbo/ui/utils/amountScale` | `amountSteps`, `nearestStepIndex`, `orderedAmounts`, `shiftedRange` |
 | `@kotbo/ui` | `@kotbo/ui/utils/calendarLayout` | `layoutDay` |
@@ -98,3 +100,5 @@ Pour que les tests unitaires (`bun test`) et utilitaires TypeScript fonctionnent
 > **Notes** :
 > - `toast.undoable(message, { commit, onUndo, onError, quietError, duration })` lance `commit()` à l'expiration de la bulle ou si l'utilisateur la ferme sans cliquer sur « Annuler ».
 > - `unsavedChanges.setTracker(fn)` permet à l'application hôte (comme Kotbo) de brancher sa télémétrie sur `save`, `save_failed` et `discard`.
+> - `use:tooltips` se pose sur un conteneur : ses `[title]` et ses boutons à icône seule prennent une bulle stylée (`.app-tooltip`, dans les styles de la lib).
+> - `use:floatingPanel={{ anchor }}` sort un panneau dans `<body>` et le garde collé à son ancre, sans le laisser rogner ni sortir de l’écran.

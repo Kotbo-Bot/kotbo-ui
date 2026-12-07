@@ -73,6 +73,8 @@ export { iconAliases, fallbackIconName, toPapiconsName } from './icons/papicons.
 export { portal } from './actions/portal.js';
 export { dialogFocus, type DialogFocusOptions } from './actions/dialogFocus.js';
 export { lockBodyScroll, unlockBodyScroll, scrollLock } from './actions/scrollLock.js';
+export { tooltips } from './actions/tooltip.js';
+export { floatingPanel, type FloatingPanelOptions } from './actions/floatingPanel.js';
 export { toast, type Toast as ToastItem, type ToastType, type UndoableOptions } from './stores/toast.svelte.js';
 export {
   UnsavedChangesStore,
