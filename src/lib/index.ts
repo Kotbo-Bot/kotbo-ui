@@ -28,6 +28,9 @@ export { default as Segmented } from './ui/Segmented.svelte';
 export { default as ToggleSwitch } from './ui/ToggleSwitch.svelte';
 export { default as Modal } from './ui/Modal.svelte';
 export { default as EmptyState } from './ui/EmptyState.svelte';
+export { default as SlidingTabs } from './ui/SlidingTabs.svelte';
+export { default as BottomSheet } from './ui/BottomSheet.svelte';
+export { default as KotboMark } from './ui/KotboMark.svelte';
 
 // Essentiels & overlays
 export { default as Skeleton } from './ui/Skeleton.svelte';
@@ -84,6 +87,12 @@ export {
   type ResetCallback,
   type UnsavedTrackFn,
 } from './stores/unsavedChanges.svelte.js';
+export { swipeable, swipeAxis, swipeTarget, type SwipeOptions } from './actions/swipeable.js';
+export { magnet, sheetStyle, nextDetent, sheetClaims, type Detent } from './actions/sheetMagnet.js';
+export { trackPointer } from './actions/trackPointer.js';
+export { swipeDirection, dismisses } from './utils/gestures.js';
+export { windowSize, isPhone, isTablet, isMobile, isTouch, prefersReducedMotion } from './stores/media.js';
+export { BrandingStore, brandingStore, type BrandingInfo } from './stores/branding.svelte.js';
 export { PausableTimers } from './utils/pausableTimers.js';
 export { amountSteps, nearestStepIndex, orderedAmounts, shiftedRange } from './utils/amountScale.js';
 export { layoutDay } from './utils/calendarLayout.js';

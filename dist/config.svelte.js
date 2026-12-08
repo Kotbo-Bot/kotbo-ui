@@ -1,5 +1,6 @@
 export const DEFAULT_MESSAGES = {
     common_close: () => 'Fermer',
+    sheet_resize: () => 'Agrandir ou réduire la fiche',
     common_cancel: () => 'Annuler',
     common_confirm: () => 'Confirmer',
     common_apply: () => 'Appliquer',

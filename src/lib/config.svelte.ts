@@ -1,6 +1,7 @@
 export interface KotboUiMessages {
   // Commun & modales
   common_close: () => string;
+  sheet_resize: () => string;
   common_cancel: () => string;
   common_confirm: () => string;
   common_apply: () => string;
@@ -118,6 +119,7 @@ export interface KotboUiMessages {
 
 export const DEFAULT_MESSAGES: KotboUiMessages = {
   common_close: () => 'Fermer',
+  sheet_resize: () => 'Agrandir ou réduire la fiche',
   common_cancel: () => 'Annuler',
   common_confirm: () => 'Confirmer',
   common_apply: () => 'Appliquer',

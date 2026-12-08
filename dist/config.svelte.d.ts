@@ -1,5 +1,6 @@
 export interface KotboUiMessages {
     common_close: () => string;
+    sheet_resize: () => string;
     common_cancel: () => string;
     common_confirm: () => string;
     common_apply: () => string;

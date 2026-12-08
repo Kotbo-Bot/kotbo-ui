@@ -1,10 +1,10 @@
 <script lang="ts">
   // Une seule pièce du showcase à la fois (?p=...), pour l'embarquer en petits morceaux dans une page.
   import {
-    ActionButton, AmountRangeSlider, Button, Calendar, Callout, ConfirmModal, DetailSheet, EmptyState,
-    Field, FilterPills, FormColorPicker, FormInput, FormSelect, FormTextarea, InlineFeedback, ListGroup,
+    ActionButton, AmountRangeSlider, BottomSheet, Button, Calendar, Callout, ConfirmModal, DetailSheet, EmptyState,
+    Field, FilterPills, FormColorPicker, FormInput, FormSelect, FormTextarea, InlineFeedback, KotboMark, ListGroup,
     ListRow, Menu, Modal, MultiSelect, RefreshButton, SearchableSelect, SectionCard, Segmented,
-    SettingsGroup, SettingsRow, Skeleton, StatTile, ToastContainer, ToggleSwitch, toast,
+    SettingsGroup, SettingsRow, Skeleton, SlidingTabs, StatTile, ToastContainer, ToggleSwitch, toast,
     type CalendarEvent, type CalendarView
   } from '#lib';
   import {
@@ -16,6 +16,10 @@
 
   // Boutons
   let filterVal = $state('all');
+  // Mobile
+  let slide = $state('jour');
+  // eslint-disable-next-line no-useless-assignment -- lu et écrit seulement dans le gabarit
+  let sheetOpen = $state(false);
   // Listes
   let density = $state('compact');
   // Paramètres
@@ -62,6 +66,7 @@
   // Overlays
   let modalOpen = $state(false);
   let confirmOpen = $state(false);
+  // eslint-disable-next-line no-useless-assignment -- lu et écrit seulement dans le gabarit
   let sheetOpen = $state(false);
   let sheetTab = $state('overview');
   // Calendrier
@@ -125,6 +130,30 @@
           <Segmented label="Densité" value={density} onchange={(v) => (density = v)} options={[{ value: 'compact', label: 'Compacte' }, { value: 'large', label: 'Aérée' }]} />
         </ListRow>
       </ListGroup>
+    </div>
+  {:else if piece === 'mobile'}
+    <div class="stack">
+      <SectionCard title="KotboMark">
+        <div style="display:flex;gap:2rem;align-items:center;padding:1rem">
+          <KotboMark size={48} src="/favicon.svg" />
+          <KotboMark size={64} halo src="/favicon.svg" />
+        </div>
+      </SectionCard>
+      <SectionCard title="SlidingTabs">
+        <SlidingTabs label="Vue" value={slide} onchange={(v) => (slide = v)} stretch options={[
+          { value: 'jour', label: 'Jour', now: true },
+          { value: 'semaine', label: 'Semaine', dot: true },
+          { value: 'mois', label: 'Mois' }
+        ]} />
+      </SectionCard>
+      <SectionCard title="BottomSheet">
+        <Button onclick={() => (sheetOpen = true)}>Ouvrir la feuille</Button>
+      </SectionCard>
+      <BottomSheet open={sheetOpen} title="Filtres" subtitle="Tire vers le bas pour fermer" start="half" onclose={() => (sheetOpen = false)}>
+        {#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}
+          <p style="padding:0.75rem 0">Ligne {n}</p>
+        {/each}
+      </BottomSheet>
     </div>
   {:else if piece === 'parametres'}
     <SettingsGroup title="Paramètres" description="SettingsGroup, SettingsRow et ToggleSwitch">

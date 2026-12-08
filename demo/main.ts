@@ -1,5 +1,5 @@
 // Page de démonstration autonome (sans SvelteKit), embarquée en iframe, par exemple par un portfolio.
-//   ?p=<pièce>   boutons | listes | parametres | analytics | analytics-compact | champs | overlays | calendrier
+//   ?p=<pièce>   boutons | listes | parametres | analytics | analytics-compact | mobile | champs | overlays | calendrier
 //   ?theme=light|dark, puis message { kotboTheme } du parent pour changer le thème à chaud.
 // Le parent reçoit { kotboDemoHeight, piece } pour ajuster la hauteur de l'iframe.
 import { mount } from 'svelte';

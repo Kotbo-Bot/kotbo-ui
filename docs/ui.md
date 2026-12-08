@@ -33,6 +33,9 @@ import {
 | `ListGroup` | Titre discret, carte, lignes séparées par un filet rentré | `title`, `footer`, `id`, `children` |
 | `ListRow` | Ligne d'un `ListGroup` ; toute la ligne est cliquable avec `href` ou `onclick` (sans réglage interactif dans `children` dans ce cas) | `label`, `description`, `icon`, `media`, `href`, `onclick`, `external`, `danger`, `stacked`, `children` |
 | `Segmented` | Choix exclusif `radiogroup` avec navigation aux flèches | `options`, `value`, `onchange`, `label`, `stretch` |
+| `SlidingTabs` | `Segmented` à pastille glissante (`now`, `dot`, `sub`, `stacked`) | `options`, `value`, `onchange`, `label`, `stretch`, `stacked` |
+| `BottomSheet` | Feuille mobile aimantée (crans full/half, tirer pour fermer, mode `immersive`) | `open`, `title`, `subtitle`, `start`, `immersive`, `onclose`, `header`, `children`, `footer` |
+| `KotboMark` | Logo avec halo optionnel (respecte `prefers-reduced-motion`) | `size`, `halo`, `src`, `alt` |
 | `StatTile` | Tuile KPI simple (icône, valeur, libellé) | `icon`, `tone` ou `variant` (`primary \| success \| warning \| danger \| neutral`), `value`, `label` |
 | `Menu` | Menu contextuel téléporté dans `document.body` (`use:portal`) avec positionnement adaptatif | `items: MenuItem[]`, `label`, `icon`, `text` |
 | `Breadcrumbs` | Lien de retour (`back`) ou fil d'Ariane structuré (`items: BreadcrumbItem[]`) | `back`, `items`, `ariaLabel` |
