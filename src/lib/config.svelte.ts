@@ -31,6 +31,9 @@ export interface KotboUiMessages {
   color_preview: () => string;
   color_hex: () => string;
   color_presets: () => string;
+  color_hue: () => string;
+  color_pad: () => string;
+  color_eyedropper: () => string;
 
   // Barre modifications non enregistrées
   unsaved_title: () => string;
@@ -147,6 +150,9 @@ export const DEFAULT_MESSAGES: KotboUiMessages = {
   color_preview: () => 'Aperçu',
   color_hex: () => 'Code hexadécimal',
   color_presets: () => 'Palette rapide',
+  color_hue: () => 'Teinte',
+  color_pad: () => 'Saturation et luminosité',
+  color_eyedropper: () => 'Pipette',
 
   unsaved_title: () => 'Modifications non enregistrées',
   unsaved_reset: () => 'Réinitialiser',

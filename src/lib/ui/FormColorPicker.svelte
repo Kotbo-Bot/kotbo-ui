@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getMessages } from '../config.svelte.js';
   import Papicon from '../icons/Papicon.svelte';
+  import { hexToHsv, hsvToHex, normalizeHex, type Hsv } from '../utils/color.js';
   import Modal from './Modal.svelte';
   import Button from './Button.svelte';
 
@@ -21,44 +22,119 @@
       '#FFFFFF',
     ],
     onchange,
+    compact = false,
+    disabled = false,
+    id,
+    ariaLabel,
   }: {
     value?: string;
     presets?: string[];
     onchange?: (color: string) => void;
+    /** Pastille seule (sans code ni chevron), à placer à côté d'un champ texte. */
+    compact?: boolean;
+    disabled?: boolean;
+    id?: string;
+    ariaLabel?: string;
   } = $props();
 
   const msgs = $derived(getMessages());
 
   let showModal = $state(false);
   let tempValue = $state('#5865F2');
+  let hsv = $state<Hsv>({ h: 235, s: 0.64, v: 0.95 });
+  let pad = $state<HTMLDivElement>();
+  const canPickScreen = typeof window !== 'undefined' && 'EyeDropper' in window;
+
+  function setFromHex(hex: string) {
+    tempValue = hex;
+    const n = normalizeHex(hex);
+    if (!n) return;
+    const next = hexToHsv(n);
+    // Un gris n'a pas de teinte : on garde celle du curseur plutôt que de la remettre à 0.
+    hsv = next.s === 0 || next.v === 0 ? { ...next, h: hsv.h } : next;
+  }
+
+  function setFromHsv(next: Hsv) {
+    hsv = next;
+    tempValue = hsvToHex(next);
+  }
 
   function openPicker() {
-    tempValue = value || '#5865F2';
+    if (disabled) return;
+    setFromHex(normalizeHex(value) ?? '#5865F2');
     showModal = true;
   }
 
   function saveColor() {
-    if (tempValue && !tempValue.startsWith('#')) {
-      tempValue = '#' + tempValue;
-    }
-    value = tempValue;
-    onchange?.(value);
+    const n = normalizeHex(tempValue);
+    if (!n) return;
+    value = n;
+    onchange?.(n);
     showModal = false;
   }
 
   function getPreviewColor(color: string) {
-    if (!color) return 'transparent';
-    const c = color.startsWith('#') ? color : '#' + color;
-    return /^#([0-9A-F]{3}){1,2}$/i.test(c) ? c : 'transparent';
+    return normalizeHex(color) ?? 'transparent';
   }
+
+  function movePad(e: PointerEvent) {
+    if (!pad) return;
+    const r = pad.getBoundingClientRect();
+    const s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    setFromHsv({ ...hsv, s, v });
+  }
+
+  function padDown(e: PointerEvent) {
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    movePad(e);
+  }
+
+  function padKey(e: KeyboardEvent) {
+    const step = e.shiftKey ? 0.1 : 0.02;
+    const d: Record<string, [number, number]> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    };
+    const delta = d[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    setFromHsv({
+      ...hsv,
+      s: Math.min(1, Math.max(0, hsv.s + delta[0])),
+      v: Math.min(1, Math.max(0, hsv.v + delta[1])),
+    });
+  }
+
+  async function pickFromScreen() {
+    try {
+      // @ts-expect-error EyeDropper n'est pas encore dans lib.dom
+      const { sRGBHex } = await new window.EyeDropper().open();
+      setFromHex(sRGBHex);
+    } catch {
+      // annulé par l'utilisateur
+    }
+  }
+
+  const hueColor = $derived(hsvToHex({ h: hsv.h, s: 1, v: 1 }));
+  const valid = $derived(normalizeHex(tempValue) !== null);
 </script>
 
-<button type="button" onclick={openPicker} class="kotbo-color-trigger">
+<button
+  type="button"
+  {id}
+  {disabled}
+  aria-label={ariaLabel}
+  onclick={openPicker}
+  class="kotbo-color-trigger {compact ? 'kotbo-color-trigger--compact' : ''}"
+>
   <span class="kotbo-color-trigger__left">
     <span class="kotbo-color-trigger__swatch" style="background-color: {getPreviewColor(value)};"></span>
-    <span class="kotbo-color-trigger__val">{value || msgs.color_none()}</span>
+    {#if !compact}<span class="kotbo-color-trigger__val">{value || msgs.color_none()}</span>{/if}
   </span>
-  <span class="kotbo-color-trigger__chev"><Papicon icon="chevron-down" size={16} /></span>
+  {#if !compact}<span class="kotbo-color-trigger__chev"><Papicon icon="chevron-down" size={16} /></span>{/if}
 </button>
 
 <Modal bind:open={showModal} title={msgs.color_title()} size="sm">
@@ -69,15 +145,57 @@
       <span class="kotbo-color-preview__label">{msgs.color_preview()}</span>
     </div>
 
-    <label class="field">
-      <span class="field-label">{msgs.color_hex()}</span>
-      <input
-        type="text"
-        bind:value={tempValue}
-        class="input kotbo-color-hex-input"
-        placeholder="#FFFFFF"
-      />
-    </label>
+    <div
+      bind:this={pad}
+      class="kotbo-color-pad"
+      style="background-color: {hueColor};"
+      role="slider"
+      tabindex="0"
+      aria-label={msgs.color_pad()}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow={Math.round(hsv.s * 100)}
+      aria-valuetext="{Math.round(hsv.s * 100)} % / {Math.round(hsv.v * 100)} %"
+      onpointerdown={padDown}
+      onpointermove={(e) => e.buttons === 1 && movePad(e)}
+      onkeydown={padKey}
+    >
+      <span
+        class="kotbo-color-pad__thumb"
+        style="left: {hsv.s * 100}%; top: {(1 - hsv.v) * 100}%; background-color: {getPreviewColor(tempValue)};"
+      ></span>
+    </div>
+
+    <input
+      type="range"
+      min="0"
+      max="359"
+      step="1"
+      value={Math.round(hsv.h)}
+      class="kotbo-color-hue"
+      aria-label={msgs.color_hue()}
+      oninput={(e) => setFromHsv({ ...hsv, h: Number(e.currentTarget.value) })}
+    />
+
+    <div class="kotbo-color-hexrow">
+      <label class="field kotbo-color-hexfield">
+        <span class="field-label">{msgs.color_hex()}</span>
+        <input
+          type="text"
+          value={tempValue}
+          oninput={(e) => setFromHex(e.currentTarget.value)}
+          class="input kotbo-color-hex-input"
+          placeholder="#FFFFFF"
+          maxlength="7"
+          aria-invalid={!valid}
+        />
+      </label>
+      {#if canPickScreen}
+        <button type="button" class="kotbo-color-eyedropper" onclick={pickFromScreen} aria-label={msgs.color_eyedropper()} title={msgs.color_eyedropper()}>
+          <Papicon icon="pipette" size={18} />
+        </button>
+      {/if}
+    </div>
 
     <div>
       <span class="field-label">{msgs.color_presets()}</span>
@@ -85,7 +203,7 @@
         {#each presets as pc (pc)}
           <button
             type="button"
-            onclick={() => (tempValue = pc)}
+            onclick={() => setFromHex(pc)}
             class="kotbo-color-swatch {tempValue?.toLowerCase() === pc.toLowerCase() ? 'kotbo-color-swatch--active' : ''}"
             style="background-color: {pc};"
             title={pc}
@@ -99,7 +217,7 @@
   {#snippet footer()}
     <div class="kotbo-color-footer">
       <Button variant="ghost" onclick={() => (showModal = false)}>{msgs.common_cancel()}</Button>
-      <Button variant="primary" onclick={saveColor}>{msgs.common_apply()}</Button>
+      <Button variant="primary" onclick={saveColor} disabled={!valid}>{msgs.common_apply()}</Button>
     </div>
   {/snippet}
 </Modal>
@@ -228,6 +346,115 @@
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
+  }
+
+
+  .kotbo-color-trigger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .kotbo-color-trigger--compact {
+    width: auto;
+    padding: 0.3125rem;
+    flex-shrink: 0;
+  }
+
+  .kotbo-color-trigger--compact .kotbo-color-trigger__swatch {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+  }
+
+  .kotbo-color-pad {
+    position: relative;
+    width: 100%;
+    height: 10rem;
+    border-radius: 0.625rem;
+    cursor: crosshair;
+    touch-action: none;
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    border: 1px solid var(--color-outline-variant, var(--outline-variant));
+  }
+
+  .kotbo-color-pad:focus-visible {
+    outline: 2px solid var(--color-primary, var(--primary-color));
+    outline-offset: 2px;
+  }
+
+  .kotbo-color-pad__thumb {
+    position: absolute;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: -0.5625rem 0 0 -0.5625rem;
+    border-radius: 9999px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+
+  .kotbo-color-hue {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .kotbo-color-hue::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 2px solid rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .kotbo-color-hue::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background: #fff;
+    border: 2px solid rgba(0, 0, 0, 0.45);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .kotbo-color-hue:focus-visible {
+    outline: 2px solid var(--color-primary, var(--primary-color));
+    outline-offset: 3px;
+  }
+
+  .kotbo-color-hexrow {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .kotbo-color-hexfield {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kotbo-color-eyedropper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-field-border, var(--field-border-color));
+    background: transparent;
+    color: var(--color-on-surface, var(--on-surface));
+    cursor: pointer;
+  }
+
+  .kotbo-color-eyedropper:hover {
+    background: color-mix(in srgb, var(--color-surface-container-high, var(--surface-container-high)) 70%, transparent);
   }
 
   @media (max-width: 767px) {

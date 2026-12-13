@@ -32,6 +32,9 @@ export interface KotboUiMessages {
     color_preview: () => string;
     color_hex: () => string;
     color_presets: () => string;
+    color_hue: () => string;
+    color_pad: () => string;
+    color_eyedropper: () => string;
     unsaved_title: () => string;
     unsaved_reset: () => string;
     unsaved_save: () => string;

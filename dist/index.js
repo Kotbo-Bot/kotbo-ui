@@ -53,6 +53,7 @@ export { floatingPanel } from './actions/floatingPanel.js';
 export { toast } from './stores/toast.svelte.js';
 export { UnsavedChangesStore, createUnsavedChangesStore, unsavedChanges, } from './stores/unsavedChanges.svelte.js';
 export { swipeable, swipeAxis, swipeTarget } from './actions/swipeable.js';
+export { swipeBack, backGesture } from './actions/swipeBack.js';
 export { magnet, sheetStyle, nextDetent, sheetClaims } from './actions/sheetMagnet.js';
 export { trackPointer } from './actions/trackPointer.js';
 export { swipeDirection, dismisses } from './utils/gestures.js';

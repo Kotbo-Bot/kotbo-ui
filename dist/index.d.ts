@@ -47,6 +47,7 @@ export { floatingPanel, type FloatingPanelOptions } from './actions/floatingPane
 export { toast, type Toast as ToastItem, type ToastType, type UndoableOptions } from './stores/toast.svelte.js';
 export { UnsavedChangesStore, createUnsavedChangesStore, unsavedChanges, type SaveCallback, type ResetCallback, type UnsavedTrackFn, } from './stores/unsavedChanges.svelte.js';
 export { swipeable, swipeAxis, swipeTarget, type SwipeOptions } from './actions/swipeable.js';
+export { swipeBack, backGesture, type SwipeBackOptions } from './actions/swipeBack.js';
 export { magnet, sheetStyle, nextDetent, sheetClaims, type Detent } from './actions/sheetMagnet.js';
 export { trackPointer } from './actions/trackPointer.js';
 export { swipeDirection, dismisses } from './utils/gestures.js';
