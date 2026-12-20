@@ -38,6 +38,9 @@
   import { onMount, type Snippet } from 'svelte';
   import Papicon from '../icons/Papicon.svelte';
   import { getMessages } from '../config.svelte.js';
+  import { isPhone } from '../stores/media.js';
+  import MobileShell from './mobile/MobileShell.svelte';
+  import type { MobileShellConfig } from './mobile/types.js';
 
   let {
     brandName = 'Kotbo',
@@ -62,6 +65,7 @@
     topbarLeft,
     topbarRight,
     userMenuExtra,
+    mobile,
     children,
   }: {
     brandName?: string;
@@ -86,6 +90,8 @@
     topbarLeft?: Snippet;
     topbarRight?: Snippet;
     userMenuExtra?: Snippet;
+    /** Active la coque téléphone (barre du bas, feuilles) quand `isPhone` ; sans elle, rien ne change. */
+    mobile?: MobileShellConfig;
     children: Snippet;
   } = $props();
 
@@ -171,6 +177,23 @@
 
 <a class="skip-link" href="#main-content">{msgs.shell_skip_to_content()}</a>
 
+{#if mobile && $isPhone}
+  <MobileShell
+    config={mobile}
+    title={activeTitle}
+    {username}
+    roleLabel={userRoleLabel}
+    avatarUrl={userAvatar}
+    userMenuLinks={userMenuLinks}
+    {themeMode}
+    {onThemeChange}
+    {onNavigate}
+    {onLogout}
+    {userMenuExtra}
+  >
+    {@render children()}
+  </MobileShell>
+{:else}
 <div class="dash-shell" class:dash-shell--collapsed={collapsed}>
   {#if drawerOpen}
     <div class="dash-backdrop" role="presentation" onclick={() => (drawerOpen = false)}></div>
@@ -539,6 +562,7 @@
     {/each}
   </nav>
 </div>
+{/if}
 
 <style>
   .skip-link {

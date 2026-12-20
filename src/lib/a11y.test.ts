@@ -48,3 +48,27 @@ describe('garde-fou accessibilité @kotbo/ui', () => {
     expect(src).toContain('button?.focus()');
   });
 });
+
+describe('garde-fou coque mobile', () => {
+  const read = (f: string) => readFileSync(join(LIB, 'ui/mobile', f), 'utf-8');
+
+  test('la barre d’onglets marque la page courante et respecte la safe-area', () => {
+    const src = read('MobileTabBar.svelte');
+    expect(src).toContain("aria-current");
+    expect(src).toContain('safe-area-inset-bottom');
+    expect(src).toContain('prefers-reduced-motion');
+  });
+
+  test('les feuilles passent par BottomSheet et aucun texte n’est en dur', () => {
+    for (const f of ['MobileNavSheet', 'MobileAccountSheet', 'MobileTabEditor']) {
+      expect(read(`${f}.svelte`)).toContain("from '../BottomSheet.svelte'");
+    }
+    expect(read('MobileTabBar.svelte')).toContain('msgs.mshell_more()');
+  });
+
+  test('pas de localStorage en dur dans la coque', () => {
+    for (const f of ['MobileShell', 'MobileTabBar', 'MobileTabEditor']) {
+      expect(read(`${f}.svelte`)).not.toContain('localStorage');
+    }
+  });
+});
