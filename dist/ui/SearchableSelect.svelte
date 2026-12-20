@@ -260,7 +260,7 @@
   .kotbo-sselect__adorn {
     pointer-events: none;
     position: absolute;
-    left: 0.75rem;
+    left: 0.625rem;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -278,18 +278,23 @@
   .kotbo-sselect__input {
     width: 100%;
     box-sizing: border-box;
-    background: var(--color-surface-container-high, var(--surface-container-high));
+    background: var(--color-surface-container, var(--surface-container));
     color: var(--color-on-surface, var(--on-surface));
     font-family: inherit;
     font-size: 0.875rem;
-    padding: 0.625rem 1rem;
-    border-radius: 0.75rem;
+    line-height: 1.4;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
     border: 1px solid var(--color-field-border, var(--field-border-color));
     outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
+  /* Même focus que .input */
+  .kotbo-sselect__input:focus,
   .kotbo-sselect__input:focus-visible {
-    box-shadow: 0 0 0 2px var(--color-primary, var(--primary-color));
+    border-color: var(--color-primary, var(--primary-color));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary, var(--primary-color)) 18%, transparent);
   }
 
   .kotbo-sselect__input:disabled {
