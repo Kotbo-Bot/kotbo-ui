@@ -184,17 +184,18 @@
     min-height: 2.75rem;
     width: 100%;
     box-sizing: border-box;
-    background: color-mix(in srgb, var(--color-surface-container-high, var(--surface-container-high)) 40%, transparent);
+    background: var(--color-surface-container, var(--surface-container));
     border: 1px solid var(--color-field-border, var(--field-border-color));
     border-radius: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.375rem 0.75rem;
     cursor: text;
-    transition: box-shadow 150ms ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .kotbo-mselect__box--open,
   .kotbo-mselect__box:focus-within {
-    box-shadow: 0 0 0 2px var(--color-primary, var(--primary-color));
+    border-color: var(--color-primary, var(--primary-color));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary, var(--primary-color)) 18%, transparent);
   }
 
   .kotbo-mselect__box--disabled {
@@ -245,9 +246,9 @@
     outline: none;
   }
 
+  /* La boîte porte déjà l'anneau (:focus-within) : pas de second anneau sur le champ. */
   .kotbo-mselect__input:focus-visible {
-    box-shadow: 0 0 0 2px var(--color-primary, var(--primary-color));
-    border-radius: 0.25rem;
+    box-shadow: none;
   }
 
   .kotbo-mselect__input::placeholder {
