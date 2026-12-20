@@ -35,6 +35,7 @@ import {
 | `Segmented` | Choix exclusif `radiogroup` avec navigation aux flèches | `options`, `value`, `onchange`, `label`, `stretch` |
 | `SlidingTabs` | `Segmented` à pastille glissante (`now`, `dot`, `sub`, `stacked`) | `options`, `value`, `onchange`, `label`, `stretch`, `stacked` |
 | `BottomSheet` | Feuille mobile aimantée (crans full/half, tirer pour fermer, mode `immersive`) | `open`, `title`, `subtitle`, `start`, `immersive`, `onclose`, `header`, `children`, `footer` |
+| `AdaptivePopover` | Bouton + panneau : popover ancré, ou BottomSheet sur téléphone (`isPhone`). Échap/clic dehors ferment, focus rendu au bouton | `label`, `title`, `triggerClass`, `align`, `sheetStart`, `immersive`, `open` (bindable), `trigger`, `children(close)` |
 | `KotboMark` | Logo avec halo optionnel (respecte `prefers-reduced-motion`) | `size`, `halo`, `src`, `alt` |
 | `StatTile` | Tuile KPI simple (icône, valeur, libellé) | `icon`, `tone` ou `variant` (`primary \| success \| warning \| danger \| neutral`), `value`, `label` |
 | `Menu` | Menu contextuel téléporté dans `document.body` (`use:portal`) avec positionnement adaptatif | `items: MenuItem[]`, `label`, `icon`, `text` |

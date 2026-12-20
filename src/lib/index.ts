@@ -30,6 +30,7 @@ export { default as Modal } from './ui/Modal.svelte';
 export { default as EmptyState } from './ui/EmptyState.svelte';
 export { default as SlidingTabs } from './ui/SlidingTabs.svelte';
 export { default as BottomSheet } from './ui/BottomSheet.svelte';
+export { default as AdaptivePopover } from './ui/AdaptivePopover.svelte';
 export { default as KotboMark } from './ui/KotboMark.svelte';
 
 // Essentiels & overlays
