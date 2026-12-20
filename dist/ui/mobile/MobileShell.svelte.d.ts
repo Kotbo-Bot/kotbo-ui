@@ -1,0 +1,20 @@
+import type { Snippet } from 'svelte';
+import type { ShellThemeMode, ShellUserMenuLink } from '../DashboardShell.svelte';
+import { type MobileShellConfig } from './types.js';
+type $$ComponentProps = {
+    config: MobileShellConfig;
+    title: string;
+    username: string;
+    roleLabel?: string;
+    avatarUrl: string;
+    userMenuLinks?: ShellUserMenuLink[];
+    themeMode?: ShellThemeMode;
+    onThemeChange?: (mode: ShellThemeMode) => void;
+    onNavigate?: (path: string) => void;
+    onLogout?: () => void;
+    userMenuExtra?: Snippet;
+    children: Snippet;
+};
+declare const MobileShell: import("svelte").Component<$$ComponentProps, {}, "">;
+type MobileShell = ReturnType<typeof MobileShell>;
+export default MobileShell;

@@ -69,6 +69,52 @@ export interface KotboUiMessages {
     }) => string;
     shell_account_options: () => string;
     shell_logout: () => string;
+    mshell_more: () => string;
+    mshell_browse: () => string;
+    mshell_shortcuts: () => string;
+    mshell_search_pages: () => string;
+    mshell_search_results: () => string;
+    mshell_no_results: (p: {
+        query: string;
+    }) => string;
+    mshell_pinned: () => string;
+    mshell_suggestions: () => string;
+    mshell_pin: (p: {
+        name: string;
+    }) => string;
+    mshell_unpin: (p: {
+        name: string;
+    }) => string;
+    mshell_back_to: (p: {
+        page: string;
+    }) => string;
+    mshell_account: () => string;
+    mshell_account_open: () => string;
+    mshell_appearance: () => string;
+    mshell_tabs_title: () => string;
+    mshell_tabs_subtitle: (p: {
+        count: number;
+    }) => string;
+    mshell_tabs_hint: () => string;
+    mshell_tabs_chosen: () => string;
+    mshell_tabs_add: () => string;
+    mshell_tabs_full: (p: {
+        count: number;
+    }) => string;
+    mshell_tabs_reset: () => string;
+    mshell_tabs_move_left: (p: {
+        page: string;
+    }) => string;
+    mshell_tabs_move_right: (p: {
+        page: string;
+    }) => string;
+    mshell_tabs_remove: (p: {
+        page: string;
+    }) => string;
+    mshell_tabs_add_one: (p: {
+        page: string;
+    }) => string;
+    mshell_module_off: () => string;
     anx_unit_minutes: (p: {
         count: string;
     }) => string;

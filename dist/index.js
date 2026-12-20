@@ -19,6 +19,7 @@ export { default as Modal } from './ui/Modal.svelte';
 export { default as EmptyState } from './ui/EmptyState.svelte';
 export { default as SlidingTabs } from './ui/SlidingTabs.svelte';
 export { default as BottomSheet } from './ui/BottomSheet.svelte';
+export { default as AdaptivePopover } from './ui/AdaptivePopover.svelte';
 export { default as KotboMark } from './ui/KotboMark.svelte';
 // Essentiels & overlays
 export { default as Skeleton } from './ui/Skeleton.svelte';
@@ -29,6 +30,7 @@ export { default as ToastContainer } from './ui/ToastContainer.svelte';
 export { default as SearchableSelect } from './ui/SearchableSelect.svelte';
 export { default as MultiSelect } from './ui/MultiSelect.svelte';
 export { default as DashboardShell, } from './ui/DashboardShell.svelte';
+export { localStorageTabsStorage } from './utils/mobileTabs.js';
 // Formulaires & utilitaires
 export { default as FormInput } from './ui/FormInput.svelte';
 export { default as FormSelect } from './ui/FormSelect.svelte';

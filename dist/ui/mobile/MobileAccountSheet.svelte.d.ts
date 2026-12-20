@@ -1,0 +1,21 @@
+import type { Snippet } from 'svelte';
+import type { ShellThemeMode, ShellUserMenuLink } from '../DashboardShell.svelte';
+type $$ComponentProps = {
+    open: boolean;
+    username: string;
+    roleLabel?: string;
+    avatarUrl: string;
+    links?: ShellUserMenuLink[];
+    themeMode?: ShellThemeMode;
+    canEditTabs: boolean;
+    top?: Snippet;
+    extra?: Snippet;
+    onthemechange?: (mode: ShellThemeMode) => void;
+    onlink: (link: ShellUserMenuLink) => void;
+    onedittabs: () => void;
+    onlogout?: () => void;
+    onclose: () => void;
+};
+declare const MobileAccountSheet: import("svelte").Component<$$ComponentProps, {}, "">;
+type MobileAccountSheet = ReturnType<typeof MobileAccountSheet>;
+export default MobileAccountSheet;

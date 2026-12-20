@@ -29,6 +29,7 @@ export interface ShellUserMenuLink {
 }
 export type ShellThemeMode = 'auto' | 'light' | 'dark';
 import { type Snippet } from 'svelte';
+import type { MobileShellConfig } from './mobile/types.js';
 type $$ComponentProps = {
     brandName?: string;
     brandLogo?: string;
@@ -52,6 +53,8 @@ type $$ComponentProps = {
     topbarLeft?: Snippet;
     topbarRight?: Snippet;
     userMenuExtra?: Snippet;
+    /** Active la coque téléphone (barre du bas, feuilles) quand `isPhone` ; sans elle, rien ne change. */
+    mobile?: MobileShellConfig;
     children: Snippet;
 };
 declare const DashboardShell: import("svelte").Component<$$ComponentProps, {}, "">;
