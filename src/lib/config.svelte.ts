@@ -71,6 +71,34 @@ export interface KotboUiMessages {
   shell_account_options: () => string;
   shell_logout: () => string;
 
+  // Coque mobile du DashboardShell
+  mshell_more: () => string;
+  mshell_browse: () => string;
+  mshell_shortcuts: () => string;
+  mshell_search_pages: () => string;
+  mshell_search_results: () => string;
+  mshell_no_results: (p: { query: string }) => string;
+  mshell_pinned: () => string;
+  mshell_suggestions: () => string;
+  mshell_pin: (p: { name: string }) => string;
+  mshell_unpin: (p: { name: string }) => string;
+  mshell_back_to: (p: { page: string }) => string;
+  mshell_account: () => string;
+  mshell_account_open: () => string;
+  mshell_appearance: () => string;
+  mshell_tabs_title: () => string;
+  mshell_tabs_subtitle: (p: { count: number }) => string;
+  mshell_tabs_hint: () => string;
+  mshell_tabs_chosen: () => string;
+  mshell_tabs_add: () => string;
+  mshell_tabs_full: (p: { count: number }) => string;
+  mshell_tabs_reset: () => string;
+  mshell_tabs_move_left: (p: { page: string }) => string;
+  mshell_tabs_move_right: (p: { page: string }) => string;
+  mshell_tabs_remove: (p: { page: string }) => string;
+  mshell_tabs_add_one: (p: { page: string }) => string;
+  mshell_module_off: () => string;
+
   // Analytics v3
   anx_unit_minutes: (p: { count: string }) => string;
   anx_unit_hours: (p: { count: string }) => string;
@@ -186,6 +214,33 @@ export const DEFAULT_MESSAGES: KotboUiMessages = {
   shell_account_menu: ({ name }) => `Menu du compte ${name}`,
   shell_account_options: () => 'Options du compte',
   shell_logout: () => 'Déconnexion',
+
+  mshell_more: () => 'Plus',
+  mshell_browse: () => 'Parcourir',
+  mshell_shortcuts: () => 'Barre du bas',
+  mshell_search_pages: () => 'Rechercher une page',
+  mshell_search_results: () => 'Résultats de la recherche',
+  mshell_no_results: ({ query }) => `Aucune page pour « ${query} »`,
+  mshell_pinned: () => 'Épinglées',
+  mshell_suggestions: () => 'Suggestions',
+  mshell_pin: ({ name }) => `Épingler ${name}`,
+  mshell_unpin: ({ name }) => `Désépingler ${name}`,
+  mshell_back_to: ({ page }) => `Retour à ${page}`,
+  mshell_account: () => 'Compte',
+  mshell_account_open: () => 'Ouvrir le compte',
+  mshell_appearance: () => 'Affichage',
+  mshell_tabs_title: () => 'Barre du bas',
+  mshell_tabs_subtitle: ({ count }) => `Choisis jusqu'à ${count} raccourcis`,
+  mshell_tabs_hint: () => 'Les changements sont enregistrés sur cet appareil.',
+  mshell_tabs_chosen: () => 'Raccourcis choisis',
+  mshell_tabs_add: () => 'Ajouter un raccourci',
+  mshell_tabs_full: ({ count }) => `La barre est pleine (${count}). Retire un raccourci pour en ajouter.`,
+  mshell_tabs_reset: () => 'Rétablir les raccourcis par défaut',
+  mshell_tabs_move_left: ({ page }) => `Déplacer ${page} vers la gauche`,
+  mshell_tabs_move_right: ({ page }) => `Déplacer ${page} vers la droite`,
+  mshell_tabs_remove: ({ page }) => `Retirer ${page} de la barre`,
+  mshell_tabs_add_one: ({ page }) => `Ajouter ${page} à la barre`,
+  mshell_module_off: () => 'Module désactivé',
 
   anx_unit_minutes: ({ count }) => `${count} min`,
   anx_unit_hours: ({ count }) => `${count} h`,
