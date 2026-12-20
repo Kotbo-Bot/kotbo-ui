@@ -47,6 +47,14 @@ export {
   type ShellUserMenuLink,
   type ShellThemeMode,
 } from './ui/DashboardShell.svelte';
+export type {
+  MobileShellConfig,
+  MobileNavItem,
+  MobileNavGroup,
+  MobileTabsOptions,
+  MobileShellBack,
+} from './ui/mobile/types.js';
+export { localStorageTabsStorage, type MobileTabsStorage } from './utils/mobileTabs.js';
 
 // Formulaires & utilitaires
 export { default as FormInput } from './ui/FormInput.svelte';
