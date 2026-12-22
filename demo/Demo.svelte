@@ -1,7 +1,7 @@
 <script lang="ts">
   // Une seule pièce du showcase à la fois (?p=...), pour l'embarquer en petits morceaux dans une page.
   import {
-    ActionButton, AmountRangeSlider, BottomSheet, Button, Calendar, Callout, ConfirmModal, DetailSheet, EmptyState,
+    ActionButton, AmountRangeSlider, BottomSheet, Button, Calendar, Callout, ConfirmModal, DateRangePicker, DetailSheet, EmptyState,
     Field, FilterPills, FormColorPicker, FormInput, FormSelect, FormTextarea, InlineFeedback, KotboMark, ListGroup,
     ListRow, Menu, Modal, MultiSelect, RefreshButton, SearchableSelect, SectionCard, Segmented,
     SettingsGroup, SettingsRow, Skeleton, SlidingTabs, StatTile, ToastContainer, ToggleSwitch, toast,
@@ -72,6 +72,7 @@
   // Calendrier
   let calView = $state<CalendarView>('week');
   let calDate = $state(new Date());
+  let range = $state<{ from: Date | null; to: Date | null }>({ from: null, to: null });
   const at = (h: number, m = 0) => new Date(new Date().setHours(h, m, 0, 0));
   const calEvents: CalendarEvent[] = [
     { id: '1', title: 'Réunion équipe modération', start: at(10), end: at(11, 30), type: 'meeting', staffName: 'Nathan' },
@@ -318,6 +319,20 @@
           onEventClick={(ev) => toast.info(ev.title)}
           onSlotSelect={(start) => toast.info(`Créneau : ${start.toLocaleTimeString()}`)}
         />
+      </div>
+    </SectionCard>
+  {:else if piece === 'plage-dates'}
+    <SectionCard title="Sélecteur de plage de dates">
+      <div class="stack">
+        <div class="surface" style="width: fit-content; max-width: 100%; border: 1px solid var(--color-outline-variant, var(--outline-variant)); border-radius: 1rem;">
+          <DateRangePicker
+            bind:value={range}
+            max={new Date()}
+            onapply={(r) => toast.success(`${r.from.toLocaleDateString()} → ${r.to.toLocaleDateString()}`)}
+            oncancel={() => toast.info('Annulé')}
+          />
+        </div>
+        <p style="margin:0;">Valeur liée : {range.from?.toLocaleDateString() ?? '—'} → {range.to?.toLocaleDateString() ?? '—'}</p>
       </div>
     </SectionCard>
   {/if}

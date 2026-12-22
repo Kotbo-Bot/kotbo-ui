@@ -68,6 +68,7 @@ import {
 | `SearchableSelect` | Combobox téléportée avec filtrage insensible aux accents et création à la volée (`onCreate`) | `bind:value`, `options: SearchableOption[]`, `placeholder`, `clearable`, `showId`, `onCreate`, `onchange`, `oninput` |
 | `MultiSelect` | Sélecteur multiple à puces (`role="combobox"` + `role="listbox"`) | `bind:values`, `options`, `placeholder`, `disabled`, `accentClass`, `id`, `describedBy`, `onchange` |
 | `Calendar` | Agenda complet (jour, 2 jours, semaine, mois, liste agenda, glisser-déposer optionnel) | `bind:view`, `bind:currentDate`, `events: CalendarEvent[]`, `selectedKey`, `showWeekend`, `onRangeChange`, `onEventClick`, `onSlotSelect`, `onEventMove`, `canMove`, `canResize` |
+| `DateRangePicker` | Contenu de bulle pour choisir une plage (raccourcis, mois → années, deux clics, aperçu au survol, clavier). Le parent place la bulle (ex. `AdaptivePopover`). Utilitaires purs : `@kotbo/ui/utils/dateRange` | `bind:value: { from: Date \| null; to: Date \| null }`, `min`, `max`, `presets: RangePreset[]`, `weekStartsOn` (1 par défaut), `onapply(range)`, `oncancel()` |
 
 ### Coque d'application (`DashboardShell`)
 
