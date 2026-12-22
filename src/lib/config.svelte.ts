@@ -50,6 +50,28 @@ export interface KotboUiMessages {
   cal_agenda_add: () => string;
   cal_more: (p: { n: number }) => string;
 
+  // Sélecteur de plage de dates
+  drp_title: () => string;
+  drp_presets: () => string;
+  drp_today: () => string;
+  drp_yesterday: () => string;
+  drp_last_7: () => string;
+  drp_last_30: () => string;
+  drp_this_month: () => string;
+  drp_last_month: () => string;
+  drp_start: () => string;
+  drp_end: () => string;
+  drp_pick_range: () => string;
+  drp_days: (p: { count: number }) => string;
+  drp_prev_month: () => string;
+  drp_next_month: () => string;
+  drp_prev_year: () => string;
+  drp_next_year: () => string;
+  drp_prev_years: () => string;
+  drp_next_years: () => string;
+  drp_choose_month: () => string;
+  drp_choose_year: () => string;
+
   // DashboardShell
   shell_skip_to_content: () => string;
   shell_main_nav: () => string;
@@ -194,6 +216,27 @@ export const DEFAULT_MESSAGES: KotboUiMessages = {
   cal_agenda_empty: () => 'Aucun événement sur cette période.',
   cal_agenda_add: () => 'Ajouter un événement',
   cal_more: ({ n }) => `+ ${n} de plus`,
+
+  drp_title: () => 'Choisir une période',
+  drp_presets: () => 'Raccourcis',
+  drp_today: () => "Aujourd'hui",
+  drp_yesterday: () => 'Hier',
+  drp_last_7: () => '7 derniers jours',
+  drp_last_30: () => '30 derniers jours',
+  drp_this_month: () => 'Ce mois-ci',
+  drp_last_month: () => 'Mois dernier',
+  drp_start: () => 'Début',
+  drp_end: () => 'Fin',
+  drp_pick_range: () => 'Choisis un début et une fin',
+  drp_days: ({ count }) => (count > 1 ? `${count} jours` : `${count} jour`),
+  drp_prev_month: () => 'Mois précédent',
+  drp_next_month: () => 'Mois suivant',
+  drp_prev_year: () => 'Année précédente',
+  drp_next_year: () => 'Année suivante',
+  drp_prev_years: () => 'Années précédentes',
+  drp_next_years: () => 'Années suivantes',
+  drp_choose_month: () => 'Choisir un mois',
+  drp_choose_year: () => 'Choisir une année',
 
   shell_skip_to_content: () => 'Aller au contenu principal',
   shell_main_nav: () => 'Navigation principale',
