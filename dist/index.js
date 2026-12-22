@@ -39,6 +39,7 @@ export { default as FormColorPicker } from './ui/FormColorPicker.svelte';
 export { default as AmountRangeSlider } from './ui/AmountRangeSlider.svelte';
 export { default as Breadcrumbs } from './ui/Breadcrumbs.svelte';
 export { default as Calendar, EVENT_TYPE_COLOR, CALENDAR_VIEWS, PHONE_VIEWS, } from './ui/Calendar.svelte';
+export { default as DateRangePicker } from './ui/DateRangePicker.svelte';
 export { default as UnsavedChangesBar } from './ui/UnsavedChangesBar.svelte';
 export { default as ActionButton } from './ui/ActionButton.svelte';
 export { default as RefreshButton } from './ui/RefreshButton.svelte';

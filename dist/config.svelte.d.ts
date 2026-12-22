@@ -48,6 +48,28 @@ export interface KotboUiMessages {
     cal_more: (p: {
         n: number;
     }) => string;
+    drp_title: () => string;
+    drp_presets: () => string;
+    drp_today: () => string;
+    drp_yesterday: () => string;
+    drp_last_7: () => string;
+    drp_last_30: () => string;
+    drp_this_month: () => string;
+    drp_last_month: () => string;
+    drp_start: () => string;
+    drp_end: () => string;
+    drp_pick_range: () => string;
+    drp_days: (p: {
+        count: number;
+    }) => string;
+    drp_prev_month: () => string;
+    drp_next_month: () => string;
+    drp_prev_year: () => string;
+    drp_next_year: () => string;
+    drp_prev_years: () => string;
+    drp_next_years: () => string;
+    drp_choose_month: () => string;
+    drp_choose_year: () => string;
     shell_skip_to_content: () => string;
     shell_main_nav: () => string;
     shell_mobile_nav: () => string;
