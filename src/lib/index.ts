@@ -72,6 +72,8 @@ export {
   type CalendarView,
   type CalendarEvent,
 } from './ui/Calendar.svelte';
+export { default as DateRangePicker } from './ui/DateRangePicker.svelte';
+export type { DateRange, RangePreset } from './utils/dateRange.js';
 export { default as UnsavedChangesBar } from './ui/UnsavedChangesBar.svelte';
 export { default as ActionButton } from './ui/ActionButton.svelte';
 export { default as RefreshButton } from './ui/RefreshButton.svelte';

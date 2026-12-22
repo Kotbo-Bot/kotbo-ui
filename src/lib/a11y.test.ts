@@ -47,6 +47,17 @@ describe('garde-fou accessibilité @kotbo/ui', () => {
     expect(src).toContain('<BottomSheet');
     expect(src).toContain('button?.focus()');
   });
+
+  test('DateRangePicker expose une grille, annonce la sélection et respecte le clavier et le mouvement réduit', () => {
+    const src = readFileSync(join(LIB, 'ui/DateRangePicker.svelte'), 'utf-8');
+    expect(src).toContain('role="grid"');
+    expect(src).toContain('aria-pressed={edge}');
+    expect(src).toContain('aria-selected');
+    expect(src).toContain("'Escape'");
+    expect(src).toContain("'PageDown'");
+    expect(src).toContain(':focus-visible');
+    expect(src).toContain('prefersReducedMotion');
+  });
 });
 
 describe('garde-fou coque mobile', () => {
