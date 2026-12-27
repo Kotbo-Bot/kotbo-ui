@@ -3,23 +3,33 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kotbo-ui Tera</title>
 <style>{{ css | safe }} body { margin: 0; font-family: var(--font-body); background: var(--color-surface); color: var(--color-on-surface); }</style></head>
 <body>
-{% <kotbo.shell brand="Kotbo" title="Vue d'ensemble" username="Alex" nav={[{"label": "Vue d'ensemble", "href": "/", "active": true}, {"label": "Modération", "href": "/moderation", "badge": 3}, {"label": "Réglages", "href": "/settings"}]}> %}
+{% <kotbo.shell brand="Kotbo" title="Vue d'ensemble" username="Alex" nav={[{"label": "Vue d'ensemble", "href": "/", "icon": "dashboard", "active": true}, {"label": "Modération", "href": "/moderation", "icon": "shieldcheck", "badge": 3}, {"label": "Réglages", "href": "/settings", "icon": "settings"}]}> %}
   {% <kotbo.callout variant="warning" title="Attention"> %}Le module d'accueil est désactivé.{% </kotbo.callout> %}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1rem 0">
-    {{ <kotbo.stat_tile label="Membres" value={1284}/> }}
-    {{ <kotbo.stat_tile label="Messages (7 j)" value="9 412"/> }}
+    {{ <kotbo.stat_tile label="Membres" value={1284} icon="users"/> }}
+    {{ <kotbo.stat_tile label="Messages (7 j)" value="9 412" icon="chatcircledots"/> }}
   </div>
-  {% <kotbo.section_card title="Réglages" description="Configuration du serveur"> %}
+  {% <kotbo.section_card title="Activité" icon="chartlineup"> %}
+    {{ <kotbo.time_series label="Messages par jour" labels={["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]} main={ {"label": "Cette semaine", "values": [820, 932, 901, 1290, 1330, 1620, 1510]} } previous={ {"label": "Semaine précédente", "values": [700, 810, 860, 990, 1100, 1300, 1280]} }/> }}
+  {% </kotbo.section_card> %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0">
+    {% <kotbo.section_card title="Salons"> %}{{ <kotbo.bar_list items={[{"label": "#général", "value": 412}, {"label": "#aide", "value": 230}, {"label": "#annonces", "value": 61}]}/> }}{% </kotbo.section_card> %}
+    {% <kotbo.section_card title="Répartition"> %}{{ <kotbo.share_bar columns={1} segments={[{"label": "Humains", "value": 1201, "color": "var(--series-1)"}, {"label": "Bots", "value": 83, "color": "var(--series-2)"}]}/> }} {{ <kotbo.sparkline values={[3, 5, 4, 8, 7, 11]}/> }}{% </kotbo.section_card> %}
+    {% <kotbo.section_card title="Sanctions"> %}{{ <kotbo.chart label="Sanctions" type="doughnut" height={160} data={{"labels": ["Avertissements", "Mutes", "Bans"], "datasets": [{"label": "Total", "data": [14, 6, 2]}]} }/> }}{% </kotbo.section_card> %}
+  </div>
+  {% <kotbo.section_card title="Réglages" icon="settings" description="Configuration du serveur"> %}
     {{ <kotbo.tabs label="Sections" active="general" tabs={[{"id": "general", "label": "Général"}, {"id": "logs", "label": "Journaux"}]}/> }}
     <div id="panel-general" role="tabpanel" aria-labelledby="tab-general" style="display:grid;gap:1rem;margin-top:1rem">
       {{ <kotbo.input name="prefix" label="Préfixe" value="!" hint="Utilisé pour les commandes texte"/> }}
       {{ <kotbo.select name="lang" label="Langue" value="fr" options={[{"value": "fr", "label": "Français"}, {"value": "en", "label": "English"}]}/> }}
       <div>{{ <kotbo.toggle label="Activer les journaux" name="logs" checked={true}/> }} {{ <kotbo.badge label="Actif" variant="success"/> }}</div>
-      <div>{% <kotbo.button variant="primary" data_kotbo_open="confirm"> %}Enregistrer{% </kotbo.button> %}</div>
+      <div>{% <kotbo.button variant="primary" data_kotbo_open="confirm" icon="check"> %}Enregistrer{% </kotbo.button> %}</div>
     </div>
     <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" hidden>{{ <kotbo.empty_state title="Aucun journal"/> }}</div>
   {% </kotbo.section_card> %}
   {% <kotbo.modal id="confirm" title="Confirmer"> %}Enregistrer les réglages ?{% </kotbo.modal> %}
 {% </kotbo.shell> %}
 <script>{{ js | safe }}</script>
+<script>{{ chartjs | safe }}</script>
+<script>{{ charts_js | safe }}</script>
 </body></html>

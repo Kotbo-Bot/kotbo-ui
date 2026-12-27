@@ -50,3 +50,43 @@ fn la_feuille_de_style_est_complete() {
         assert!(css.contains(class), "{class}");
     }
 }
+
+#[test]
+fn les_icones_se_resolvent_par_nom_et_alias() {
+    let html = render(
+        r#"{{ <kotbo.icon name="settings" size={16}/> }}{{ <kotbo.icon name="Shield_Check"/> }}"#,
+        &Context::new(),
+    );
+    assert_eq!(html.matches("<svg").count(), 2, "{html}");
+    assert!(html.contains(r#"width="16""#), "{html}");
+    assert!(
+        !html.contains("<circle cx=\"12\" cy=\"12\" r=\"9\" fill"),
+        "{html}"
+    );
+    let unknown = render(r#"{{ <kotbo.icon name="nimporte"/> }}"#, &Context::new());
+    assert!(unknown.contains(r#"r="9""#), "{unknown}");
+}
+
+#[test]
+fn les_donnees_des_graphiques_ne_cassent_pas_le_html() {
+    let mut context = Context::new();
+    context.insert("x", r#""><script>alert(1)</script>"#);
+    let html = render(
+        r#"{{ <kotbo.chart label="c" data={{"labels": [x], "datasets": [{"label": x, "data": [1]}]} }/> }}{{ <kotbo.time_series label="t" labels={[x]} main={ {"label": x, "values": [2]} }/> }}"#,
+        &context,
+    );
+    assert!(!html.contains("<script>"), "{html}");
+    assert!(html.contains("data-kotbo-series=\"{&quot;"), "{html}");
+}
+
+#[test]
+fn les_listes_calculent_leurs_proportions() {
+    let html = render(
+        r#"{{ <kotbo.bar_list items={[{"label": "a", "value": 50}, {"label": "b", "value": 200}]}/> }}{{ <kotbo.share_bar segments={[{"label": "a", "value": 1, "color": "red"}, {"label": "b", "value": 3, "color": "blue"}]}/> }}{{ <kotbo.sparkline values={[1, 3, 2]}/> }}"#,
+        &Context::new(),
+    );
+    assert!(html.contains("width: 25"), "{html}");
+    assert!(html.contains("width: 100"), "{html}");
+    assert!(html.contains(">75 %<"), "{html}");
+    assert!(html.contains("<polyline"), "{html}");
+}

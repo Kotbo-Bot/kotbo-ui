@@ -11,6 +11,10 @@ const SCOPED: &[&str] = &[
     "ui/ToggleSwitch.svelte",
     "ui/EmptyState.svelte",
     "ui/DashboardShell.svelte",
+    "analytics/Chart.svelte",
+    "analytics/BarList.svelte",
+    "analytics/ShareBar.svelte",
+    "analytics/Sparkline.svelte",
 ];
 
 fn main() {
