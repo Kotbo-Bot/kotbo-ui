@@ -21,7 +21,19 @@ fn main() {
     let lib = Path::new("../src/lib");
     // Les applications Svelte reçoivent ce réglage de Tailwind ; ici la feuille doit se suffire.
     let mut css = String::from("*, *::before, *::after { box-sizing: border-box; }\n");
-    for file in SHEETS.iter().chain(SCOPED) {
+    // Chaque groupe de composants déclare ses styles dans `css/<groupe>.txt`.
+    let mut groups = String::new();
+    for group in ["forms", "feedback", "navigation", "analytics"] {
+        let list = format!("css/{group}.txt");
+        println!("cargo:rerun-if-changed={list}");
+        groups.push_str(&fs::read_to_string(&list).unwrap_or_else(|e| panic!("{list}: {e}")));
+        groups.push('\n');
+    }
+    let listed = groups
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#') && !SCOPED.contains(l));
+    for file in SHEETS.iter().chain(SCOPED).copied().chain(listed) {
         let path = lib.join(file);
         println!("cargo:rerun-if-changed={}", path.display());
         let source = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{file}: {e}"));
