@@ -1,1 +1,9 @@
 # Un fichier de src/lib par ligne, dont le bloc <style> rejoint kotbo.css.
+ui/Toast.svelte
+ui/ToastContainer.svelte
+ui/ConfirmModal.svelte
+ui/UnsavedChangesBar.svelte
+ui/InlineFeedback.svelte
+ui/Skeleton.svelte
+analytics/AnalyticsSkeleton.svelte
+ui/RefreshButton.svelte
