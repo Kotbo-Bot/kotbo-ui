@@ -1,7 +1,6 @@
 ;// Composants d'analyse : tuiles-onglets, classements et carte graphique. Délégation sur `document`.
 (() => {
   const PAGE = 50;
-  const DAY = 24 * 3600 * 1000;
   const locale = () => document.documentElement.lang || 'fr';
   const emit = (target, name, detail) => target.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
   const press = (button, pressed) => button.setAttribute('aria-pressed', pressed);
