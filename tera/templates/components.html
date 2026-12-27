@@ -1,0 +1,128 @@
+{% component kotbo.button(variant: string = "secondary", size: string = "md", type: string = "button", href: string = "", full_width: bool = false, class: string = "", ...attrs) -%}
+{%- set variant_class = {"primary": "btn-primary", "secondary": "btn-tonal", "ghost": "btn-ghost", "danger": "btn-danger"} -%}
+{%- if href %}<a href="{{ href }}"{% else %}<button type="{{ type }}"{% endif %} class="btn {{ variant_class[variant] }}{% if size == "sm" %} btn-sm{% endif %}{% if full_width %} btn-full{% endif %}{% if class %} {{ class }}{% endif %}"
+{%- for key, value in attrs %} {{ key | replace(from="_", to="-") }}="{{ value }}"{% endfor %}>{{ body }}{% if href %}</a>{% else %}</button>{% endif -%}
+{%- endcomponent kotbo.button %}
+
+{% component kotbo.section_card(title: string = "", description: string = "", flush: bool = false, class: string = "") -%}
+<section class="section-card{% if flush %} kotbo-section-card--flush{% endif %}{% if class %} {{ class }}{% endif %}">
+{%- if title %}
+  <header class="kotbo-section-card__header{% if flush %} kotbo-section-card__header--flush{% endif %}">
+    <div class="kotbo-section-card__lead"><div class="kotbo-section-card__titles">
+      <h3 class="kotbo-section-card__title">{{ title }}</h3>
+      {%- if description %}<p class="kotbo-section-card__desc">{{ description }}</p>{% endif %}
+    </div></div>
+  </header>
+{%- endif %}
+  <div class="kotbo-section-card__body{% if flush %} kotbo-section-card__body--flush{% endif %}">{{ body }}</div>
+</section>
+{%- endcomponent kotbo.section_card %}
+
+{% component kotbo.input(name: string, label: string = "", type: string = "text", value = "", hint: string = "", error: string = "", required: bool = false, ...attrs) -%}
+<div class="field{% if error %} field--invalid{% endif %}">
+  {%- if label %}<label for="{{ name }}" class="field-label">{{ label }}{% if required %}<span class="field-required" aria-hidden="true"> *</span>{% endif %}</label>{% endif %}
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" class="input"{% if required %} required{% endif %}{% if error %} aria-invalid="true"{% endif %}{% if error or hint %} aria-describedby="{{ name }}-desc"{% endif %}{% for key, val in attrs %} {{ key | replace(from="_", to="-") }}="{{ val }}"{% endfor %}>
+  {%- if error %}<p id="{{ name }}-desc" class="field-error">{{ error }}</p>{% elif hint %}<p id="{{ name }}-desc" class="field-hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endcomponent kotbo.input %}
+
+{% component kotbo.textarea(name: string, label: string = "", value: string = "", rows: integer = 4) -%}
+<div class="field">
+  {%- if label %}<label for="{{ name }}" class="field-label">{{ label }}</label>{% endif %}
+  <textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}" class="input">{{ value }}</textarea>
+</div>
+{%- endcomponent kotbo.textarea %}
+
+{% component kotbo.select(name: string, options: array, label: string = "", value = "") -%}
+<div class="field">
+  {%- if label %}<label for="{{ name }}" class="field-label">{{ label }}</label>{% endif %}
+  <select id="{{ name }}" name="{{ name }}" class="input custom-select">
+  {%- for option in options %}
+    <option value="{{ option.value }}"{% if option.value == value %} selected{% endif %}>{{ option.label }}</option>
+  {%- endfor %}
+  </select>
+</div>
+{%- endcomponent kotbo.select %}
+
+{% component kotbo.toggle(label: string, name: string = "", checked: bool = false, disabled: bool = false) -%}
+<button type="button" role="switch" aria-checked="{{ checked }}" aria-label="{{ label }}"{% if disabled %} disabled{% endif %} class="kotbo-switch kotbo-switch--md{% if checked %} kotbo-switch--checked{% endif %}{% if disabled %} kotbo-switch--disabled{% endif %}" data-kotbo-toggle><span class="kotbo-switch__knob"></span></button>
+{%- if name %}<input type="hidden" name="{{ name }}" value="{{ checked }}">{% endif %}
+{%- endcomponent kotbo.toggle %}
+
+{% component kotbo.badge(label: string, variant: string = "neutral") -%}
+<span class="badge badge-{{ variant }}">{{ label }}</span>
+{%- endcomponent kotbo.badge %}
+
+{% component kotbo.callout(variant: string = "info", title: string = "") -%}
+<div class="callout callout--{{ variant }}" role="{% if variant == "danger" or variant == "warning" %}alert{% else %}status{% endif %}">
+  <div class="callout__body">
+    {%- if title %}<p class="callout__title">{{ title }}</p>{% endif %}
+    <div class="callout__text">{{ body }}</div>
+  </div>
+</div>
+{%- endcomponent kotbo.callout %}
+
+{% component kotbo.stat_tile(label: string, value) -%}
+<div class="kotbo-stat-tile">
+  <div class="kotbo-stat-tile__body">
+    <span class="kotbo-stat-tile__value">{{ value }}</span>
+    <span class="kotbo-stat-tile__label">{{ label }}</span>
+  </div>
+</div>
+{%- endcomponent kotbo.stat_tile %}
+
+{% component kotbo.empty_state(title: string, description: string = "") -%}
+<div class="kotbo-empty">
+  <p class="kotbo-empty__title">{{ title }}</p>
+  {%- if description %}<p class="kotbo-empty__desc">{{ description }}</p>{% endif %}
+</div>
+{%- endcomponent kotbo.empty_state %}
+
+{# Onglets : chaque entrée de `tabs` est {id, label}. Les panneaux portent id="panel-<id>". #}
+{% component kotbo.tabs(tabs: array, active: string, label: string) -%}
+<div role="tablist" aria-label="{{ label }}" class="tab-group" data-kotbo-tabs>
+{%- for tab in tabs %}
+  <button type="button" role="tab" id="tab-{{ tab.id }}" aria-controls="panel-{{ tab.id }}" aria-selected="{{ tab.id == active }}" tabindex="{% if tab.id == active %}0{% else %}-1{% endif %}" class="tab-button{% if tab.id == active %} active{% endif %}">{{ tab.label }}</button>
+{%- endfor %}
+</div>
+{%- endcomponent kotbo.tabs %}
+
+{# Ouverture : <button data-kotbo-open="id"> #}
+{% component kotbo.modal(id: string, title: string, size: string = "md", close_label: string = "Fermer") -%}
+<div class="kotbo-modal" id="{{ id }}" role="presentation" hidden>
+  <div class="kotbo-modal__backdrop" data-kotbo-close aria-hidden="true"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="{{ id }}-title" tabindex="-1" class="kotbo-modal__panel kotbo-modal__panel--{{ size }}">
+    <header class="kotbo-modal__header">
+      <div class="kotbo-modal__titles"><h3 id="{{ id }}-title" class="kotbo-modal__title">{{ title }}</h3></div>
+      <button type="button" class="kotbo-modal__close" aria-label="{{ close_label }}" data-kotbo-close>×</button>
+    </header>
+    <div class="kotbo-modal__body">{{ body }}</div>
+  </div>
+</div>
+{%- endcomponent kotbo.modal %}
+
+{# Structure du dashboard. Entrées de `nav` : {label, href, active?, badge?}. #}
+{% component kotbo.shell(brand: string, nav: array, title: string = "", section: string = "Dashboard", username: string = "") -%}
+<a class="skip-link" href="#main-content">Aller au contenu</a>
+<div class="dash-shell">
+  <aside id="dash-sidebar" class="dash-sidebar" aria-label="Navigation principale">
+    <div class="dash-sidebar-head"><a href="/" class="dash-sidebar-brand"><span class="dash-nav-label">{{ brand }}</span></a></div>
+    <nav class="dash-sidebar-nav" aria-label="{{ section }}">
+      <span class="dash-nav-group-label">{{ section }}</span>
+      {%- for item in nav %}
+      <a href="{{ item.href }}" class="dash-nav-item{% if item.active is defined and item.active %} dash-nav-item--active{% endif %}"{% if item.active is defined and item.active %} aria-current="page"{% endif %}><span class="dash-nav-label">{{ item.label }}</span>{% if item.badge is defined and item.badge %}<span class="dash-nav-badge">{{ item.badge }}</span>{% endif %}</a>
+      {%- endfor %}
+    </nav>
+  </aside>
+  <div class="dash-frame">
+    <header class="dash-topbar">
+      <div class="dash-topbar-left">
+        <button type="button" class="dash-menu-btn" aria-controls="dash-sidebar" aria-expanded="false" data-kotbo-menu><span>Menu</span></button>
+        <nav class="dash-crumb" aria-label="Fil d'Ariane"><span>{{ section }}</span><span class="dash-crumb-sep" aria-hidden="true">/</span><span class="dash-crumb-current">{{ title }}</span></nav>
+      </div>
+      <div class="dash-topbar-right">{% if username %}<span class="dash-profile-name">{{ username }}</span>{% endif %}</div>
+    </header>
+    <main id="main-content" tabindex="-1" class="dash-main">{{ body }}</main>
+  </div>
+</div>
+{%- endcomponent kotbo.shell %}

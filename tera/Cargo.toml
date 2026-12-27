@@ -1,0 +1,13 @@
+[package]
+name = "kotbo-ui-tera"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tera = "2"
+
+[workspace]
+
+[dev-dependencies]
+tera = { version = "2", features = ["glob_fs"] }

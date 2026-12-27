@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kotbo-ui Tera</title>
+<style>{{ css | safe }} body { margin: 0; font-family: var(--font-body); background: var(--color-surface); color: var(--color-on-surface); }</style></head>
+<body>
+{% <kotbo.shell brand="Kotbo" title="Vue d'ensemble" username="Alex" nav={[{"label": "Vue d'ensemble", "href": "/", "active": true}, {"label": "Modération", "href": "/moderation", "badge": 3}, {"label": "Réglages", "href": "/settings"}]}> %}
+  {% <kotbo.callout variant="warning" title="Attention"> %}Le module d'accueil est désactivé.{% </kotbo.callout> %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1rem 0">
+    {{ <kotbo.stat_tile label="Membres" value={1284}/> }}
+    {{ <kotbo.stat_tile label="Messages (7 j)" value="9 412"/> }}
+  </div>
+  {% <kotbo.section_card title="Réglages" description="Configuration du serveur"> %}
+    {{ <kotbo.tabs label="Sections" active="general" tabs={[{"id": "general", "label": "Général"}, {"id": "logs", "label": "Journaux"}]}/> }}
+    <div id="panel-general" role="tabpanel" aria-labelledby="tab-general" style="display:grid;gap:1rem;margin-top:1rem">
+      {{ <kotbo.input name="prefix" label="Préfixe" value="!" hint="Utilisé pour les commandes texte"/> }}
+      {{ <kotbo.select name="lang" label="Langue" value="fr" options={[{"value": "fr", "label": "Français"}, {"value": "en", "label": "English"}]}/> }}
+      <div>{{ <kotbo.toggle label="Activer les journaux" name="logs" checked={true}/> }} {{ <kotbo.badge label="Actif" variant="success"/> }}</div>
+      <div>{% <kotbo.button variant="primary" data_kotbo_open="confirm"> %}Enregistrer{% </kotbo.button> %}</div>
+    </div>
+    <div id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" hidden>{{ <kotbo.empty_state title="Aucun journal"/> }}</div>
+  {% </kotbo.section_card> %}
+  {% <kotbo.modal id="confirm" title="Confirmer"> %}Enregistrer les réglages ?{% </kotbo.modal> %}
+{% </kotbo.shell> %}
+<script>{{ js | safe }}</script>
+</body></html>
