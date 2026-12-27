@@ -51,15 +51,6 @@
       }
       return;
     }
-
-    const menu = target.closest('[data-kotbo-menu]');
-    const sidebar = document.getElementById('dash-sidebar');
-    if (menu) {
-      menu.setAttribute('aria-expanded', sidebar.classList.toggle('dash-sidebar--open'));
-    } else if (sidebar && !sidebar.contains(target)) {
-      sidebar.classList.remove('dash-sidebar--open');
-      document.querySelector('[data-kotbo-menu]')?.setAttribute('aria-expanded', 'false');
-    }
   });
 
   document.addEventListener('keydown', (event) => {

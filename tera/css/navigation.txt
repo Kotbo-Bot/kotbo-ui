@@ -1,1 +1,16 @@
 # Un fichier de src/lib par ligne, dont le bloc <style> rejoint kotbo.css.
+# SlidingTabs et KotboMark sont absents exprès : leurs classes (.text, .dot, .mark…) fuiraient
+# sur toute la page. Leurs composants portent leur style en ligne.
+ui/Menu.svelte
+ui/AdaptivePopover.svelte
+ui/Breadcrumbs.svelte
+ui/BottomSheet.svelte
+ui/DetailSheet.svelte
+ui/SettingsGroup.svelte
+ui/SettingsRow.svelte
+ui/mobile/MobileShell.svelte
+ui/mobile/MobileTopBar.svelte
+ui/mobile/MobileTabBar.svelte
+ui/mobile/MobileNavSheet.svelte
+ui/mobile/MobileAccountSheet.svelte
+ui/mobile/MobileTabEditor.svelte
