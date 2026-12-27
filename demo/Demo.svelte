@@ -18,7 +18,6 @@
   let filterVal = $state('all');
   // Mobile
   let slide = $state('jour');
-  // eslint-disable-next-line no-useless-assignment -- lu et écrit seulement dans le gabarit
   let sheetOpen = $state(false);
   // Listes
   let density = $state('compact');
@@ -66,8 +65,7 @@
   // Overlays
   let modalOpen = $state(false);
   let confirmOpen = $state(false);
-  // eslint-disable-next-line no-useless-assignment -- lu et écrit seulement dans le gabarit
-  let sheetOpen = $state(false);
+  let detailSheetOpen = $state(false);
   let sheetTab = $state('overview');
   // Calendrier
   let calView = $state<CalendarView>('week');
@@ -302,7 +300,7 @@
       <div class="row">
         <Button variant="secondary" onclick={() => (modalOpen = true)}>Ouvrir Modal</Button>
         <Button variant="danger" onclick={() => (confirmOpen = true)}>Ouvrir ConfirmModal</Button>
-        <Button variant="secondary" onclick={() => (sheetOpen = true)}>Ouvrir DetailSheet</Button>
+        <Button variant="secondary" onclick={() => (detailSheetOpen = true)}>Ouvrir DetailSheet</Button>
         <Button variant="primary" icon="bell" onclick={() => toast.success('Toast de démonstration affiché !')}>Tester Toast</Button>
       </div>
       <Skeleton width="100%" height="1.25rem" />
@@ -358,8 +356,8 @@
 />
 
 <DetailSheet
-  open={sheetOpen}
-  onClose={() => (sheetOpen = false)}
+  open={detailSheetOpen}
+  onClose={() => (detailSheetOpen = false)}
   icon="layers"
   title="Fiche détaillée"
   subtitle="Démonstration DetailSheet"
