@@ -33,9 +33,19 @@ Les noms d'attributs doivent venir du template, jamais d'une saisie utilisateur.
 
 ## Composants
 
-`shell`, `section_card`, `button`, `input`, `textarea`, `select`, `toggle`, `tabs`, `modal`,
-`badge`, `callout`, `stat_tile`, `empty_state`, `icon`, `chart`, `time_series`, `bar_list`,
-`share_bar`, `sparkline`, tous préfixés par `kotbo.`.
+Tous préfixés par `kotbo.`. Les arguments sont en tête de chaque définition, dans `templates/`.
+
+| Groupe | Composants | Fichier |
+| --- | --- | --- |
+| Base et graphiques | `shell`, `section_card`, `button`, `input`, `textarea`, `select`, `toggle`, `tabs`, `modal`, `badge`, `callout`, `stat_tile`, `empty_state`, `icon`, `chart`, `time_series`, `bar_list`, `share_bar`, `sparkline` | `components.html` |
+| Formulaires | `segmented`, `filter_pills`, `searchable_select`, `multi_select`, `color_picker`, `amount_range`, `date_range_picker`, `calendar` | `forms.html` |
+| Retours | `toast_container`, `flash`, `confirm_modal`, `unsaved_changes_bar`, `inline_feedback`, `skeleton`, `analytics_skeleton`, `refresh_button`, `action_button` | `feedback.html` |
+| Navigation | `menu`, `adaptive_popover`, `breadcrumbs`, `bottom_sheet`, `detail_sheet`, `list_group`, `list_row`, `settings_group`, `settings_row`, `sliding_tabs`, `kotbo_mark` | `navigation.html` |
+| Statistiques | `kpi_tile`, `metric_tabs`, `top_list`, `cohort_table`, `trend_chart`, `analytics_chart_card` | `analytics.html` |
+
+Les interactions passent par des événements DOM `kotbo:*` (sélection, changement de période, export,
+déplacement dans le calendrier…) et par `window.kotboToast` et `window.kotboUnsaved` ; le détail est
+dans les fichiers de `static/`.
 
 ## Icônes
 
@@ -64,12 +74,13 @@ Après une injection de HTML (htmx, `fetch`), appelez `kotboCharts(element)`.
 Avec un objet écrit directement dans le template, laissez une espace avant l'accolade fermante de
 l'argument (`{ {...} }`) : sans elle, Tera lit `}}` comme la fin de la balise.
 
-## Pas encore portés
+## Différences avec la version Svelte
 
-Calendrier et plages de dates, listes à recherche, toasts, shell mobile, barre de modifications non
-enregistrées, `KpiTile`, `CohortTable`, `TopList`, `AnalyticsChartCard`, et sur les graphiques les
-marqueurs et la sélection au clic. Le shell Tera est une version simplifiée (pas de repli de la barre
-latérale ni de menu utilisateur).
+- Les emplacements libres (`snippets`) ne sont repris qu'en partie, notamment dans la barre du haut du
+  shell et dans les cartes d'analyse.
+- Les textes sont en français ; seuls certains composants permettent de les remplacer.
+- Les menus déroulants et la bulle de dates utilisent l'API Popover : navigateurs récents seulement.
+- Non vérifié : Firefox, Safari, lecteur d'écran, gestes au doigt, htmx réel.
 
 ## Développement
 
