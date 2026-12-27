@@ -1,1 +1,7 @@
-# Un fichier de src/lib par ligne, dont le bloc <style> rejoint kotbo.css.
+# Segmented et FilterPills sont stylés par styles/components.css.
+ui/Calendar.svelte
+ui/DateRangePicker.svelte
+ui/SearchableSelect.svelte
+ui/MultiSelect.svelte
+ui/FormColorPicker.svelte
+ui/AmountRangeSlider.svelte
