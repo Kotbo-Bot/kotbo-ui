@@ -125,6 +125,53 @@
     return { labels, datasets };
   }
 
+  // Repères verticaux : même dessin que `TimeSeriesChart.svelte`.
+  const markerPlugin = (markers) => ({
+    id: 'analyticsMarkers',
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea, scales } = chart;
+      const ink = cssVar('--color-on-surface-variant') || '#71717a';
+      const accent = cssVar('--color-primary') || '#6366f1';
+      const surface = cssVar('--color-surface-container-low') || '#fff';
+      const drawn = new Set();
+      for (const marker of markers) {
+        const x = scales.x.getPixelForValue(marker.index);
+        if (!Number.isFinite(x) || x < chartArea.left - 1 || x > chartArea.right + 1) continue;
+        const note = marker.tone === 'note';
+        const key = `${marker.index}:${note ? 'n' : 'a'}`;
+        if (drawn.has(key)) continue;
+        drawn.add(key);
+        const color = note ? accent : ink;
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, chartArea.top + 8);
+        ctx.lineTo(x, chartArea.bottom);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = color;
+        ctx.strokeStyle = surface;
+        ctx.lineWidth = 2;
+        const y = chartArea.top + (note ? 4 : 14);
+        ctx.beginPath();
+        if (note) {
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+        } else {
+          const tip = marker.tone === 'up' ? -1 : 1;
+          ctx.moveTo(x, y + 5 * tip);
+          ctx.lineTo(x + 5, y - 4 * tip);
+          ctx.lineTo(x - 5, y - 4 * tip);
+          ctx.closePath();
+        }
+        ctx.stroke();
+        ctx.fill();
+        ctx.restore();
+      }
+    },
+  });
+
   function config(canvas) {
     if (canvas.dataset.kotboSeries) {
       const spec = JSON.parse(canvas.dataset.kotboSeries);
@@ -135,8 +182,18 @@
       options.scales.y.ticks.callback = format;
       options.scales.x.ticks.maxTicksLimit = 8;
       options.plugins.legend.display = data.datasets.filter((set) => set.label !== BAND).length > 1;
-      options.plugins.tooltip.callbacks = { label: (item) => ` ${item.dataset.label} : ${format(item.parsed.y)}` };
-      return { type: spec.mode === 'bar' ? 'bar' : 'line', data: colorize(data, 'line'), options };
+      const markers = spec.markers || [];
+      options.plugins.tooltip.filter = (item) => item.dataset.label !== BAND && item.parsed.y !== null;
+      options.plugins.tooltip.callbacks = {
+        label: (item) => ` ${item.dataset.label} : ${format(item.parsed.y)}`,
+        footer: (items) => markers.filter((marker) => marker.index === items[0]?.dataIndex).map((marker) => marker.text),
+      };
+      options.onClick = (_, elements, chart) => {
+        const index = elements[0]?.index ?? chart.tooltip?.dataPoints?.[0]?.dataIndex;
+        if (typeof index !== 'number') return;
+        chart.canvas.dispatchEvent(new CustomEvent('kotbo:chart-select', { bubbles: true, detail: { index, label: spec.labels[index] } }));
+      };
+      return { type: spec.mode === 'bar' ? 'bar' : 'line', data: colorize(data, 'line'), options, plugins: [markerPlugin(markers)] };
     }
     const spec = JSON.parse(canvas.dataset.kotboChart);
     const circular = spec.type === 'doughnut' || spec.type === 'pie';
@@ -149,6 +206,8 @@
   }
 
   window.kotboCharts = (root = document) => {
+    // Les cartes d'analyse créent leur canvas elles-mêmes (`analytics.js`).
+    window.kotboAnalytics?.(root);
     for (const [canvas, chart] of live) {
       if (!canvas.isConnected) {
         chart.destroy();

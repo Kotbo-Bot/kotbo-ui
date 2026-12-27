@@ -151,19 +151,22 @@
 {%- endcomponent kotbo.chart %}
 
 {# Série temporelle. `main` = {label, values, color?} ; `stacks` = liste de la même forme.
-   `mode` : line, bar, stacked (aires empilées) ou lines. #}
-{% component kotbo.time_series(labels: array, label: string, mode: string = "line", main: map = {}, previous: map = {}, smoothed: map = {}, projection: map = {}, stacks: array = [], height: integer = 280, unit: string = "") -%}
-{%- set series = {"labels": labels, "mode": mode, "main": main, "previous": previous, "smoothed": smoothed, "projection": projection, "stacks": stacks, "unit": unit} -%}
+   `mode` : line, bar, stacked (aires empilées) ou lines.
+   `markers` = liste de {index, tone: note|up|down, text}. Un clic sur un point émet
+   `kotbo:chart-select`, detail {index, label}. #}
+{% component kotbo.time_series(labels: array, label: string, mode: string = "line", main: map = {}, previous: map = {}, smoothed: map = {}, projection: map = {}, stacks: array = [], markers: array = [], height: integer = 280, unit: string = "") -%}
+{%- set series = {"labels": labels, "mode": mode, "main": main, "previous": previous, "smoothed": smoothed, "projection": projection, "stacks": stacks, "markers": markers, "unit": unit} -%}
 <div class="chart-container" style="height: {{ height }}px"><canvas aria-hidden="true" data-kotbo-series="{{ series | kotbo_json }}"></canvas></div>
 {%- set columns = stacks %}
 {%- if columns | length == 0 and main.values is defined %}{% set columns = [main] %}{% endif %}
+{%- set extras = [previous, smoothed, projection] %}
 <div class="sr-only"><table>
   <caption>{{ label }}</caption>
-  <thead><tr><th scope="col">Libellé</th>{% for set in columns %}<th scope="col">{{ set.label }}</th>{% endfor %}</tr></thead>
+  <thead><tr><th scope="col">Libellé</th>{% for set in columns %}<th scope="col">{{ set.label }}</th>{% endfor %}{% for set in extras %}{% if set.values is defined %}<th scope="col">{{ set.label }}</th>{% endif %}{% endfor %}{% if markers | length > 0 %}<th scope="col">Repères</th>{% endif %}</tr></thead>
   <tbody>
   {%- for row in labels %}
     {%- set index = loop.index0 %}
-    <tr><th scope="row">{{ row }}</th>{% for set in columns %}<td>{{ set.values[index] }}</td>{% endfor %}</tr>
+    <tr><th scope="row">{{ row }}</th>{% for set in columns %}<td>{{ set.values[index] | default(value="") }}</td>{% endfor %}{% for set in extras %}{% if set.values is defined %}<td>{{ set.values[index] | default(value="") }}</td>{% endif %}{% endfor %}{% if markers | length > 0 %}<td>{% for marker in markers %}{% if marker.index == index %}{{ marker.text }} {% endif %}{% endfor %}</td>{% endif %}</tr>
   {%- endfor %}
   </tbody>
 </table></div>

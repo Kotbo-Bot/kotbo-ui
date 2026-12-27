@@ -1,1 +1,7 @@
 # Un fichier de src/lib par ligne, dont le bloc <style> rejoint kotbo.css.
+# TopList avant AnalyticsChartCard : les deux stylent `.icon-group`, la carte a le dernier mot.
+analytics/KpiTile.svelte
+analytics/TopList.svelte
+analytics/CohortTable.svelte
+analytics/MetricTabs.svelte
+analytics/AnalyticsChartCard.svelte
