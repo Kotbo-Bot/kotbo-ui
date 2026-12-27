@@ -1,14 +1,14 @@
-{% component kotbo.button(variant: string = "secondary", size: string = "md", type: string = "button", href: string = "", full_width: bool = false, class: string = "", ...attrs) -%}
+{% component kotbo.button(variant: string = "secondary", size: string = "md", type: string = "button", href: string = "", full_width: bool = false, class: string = "", icon: string = "", icon_right: string = "", ...attrs) -%}
 {%- set variant_class = {"primary": "btn-primary", "secondary": "btn-tonal", "ghost": "btn-ghost", "danger": "btn-danger"} -%}
 {%- if href %}<a href="{{ href }}"{% else %}<button type="{{ type }}"{% endif %} class="btn {{ variant_class[variant] }}{% if size == "sm" %} btn-sm{% endif %}{% if full_width %} btn-full{% endif %}{% if class %} {{ class }}{% endif %}"
-{%- for key, value in attrs %} {{ key | replace(from="_", to="-") }}="{{ value }}"{% endfor %}>{{ body }}{% if href %}</a>{% else %}</button>{% endif -%}
+{%- for key, value in attrs %} {{ key | replace(from="_", to="-") }}="{{ value }}"{% endfor %}>{% if icon %}{{ kotbo_icon(name=icon, size=size == "sm" and 13 or 15) }}{% endif %}{{ body }}{% if icon_right %}{{ kotbo_icon(name=icon_right, size=size == "sm" and 13 or 15) }}{% endif %}{% if href %}</a>{% else %}</button>{% endif -%}
 {%- endcomponent kotbo.button %}
 
-{% component kotbo.section_card(title: string = "", description: string = "", flush: bool = false, class: string = "") -%}
+{% component kotbo.section_card(title: string = "", description: string = "", flush: bool = false, class: string = "", icon: string = "") -%}
 <section class="section-card{% if flush %} kotbo-section-card--flush{% endif %}{% if class %} {{ class }}{% endif %}">
 {%- if title %}
   <header class="kotbo-section-card__header{% if flush %} kotbo-section-card__header--flush{% endif %}">
-    <div class="kotbo-section-card__lead"><div class="kotbo-section-card__titles">
+    <div class="kotbo-section-card__lead">{% if icon %}<div class="kotbo-section-card__icon">{{ kotbo_icon(name=icon, size=16) }}</div>{% endif %}<div class="kotbo-section-card__titles">
       <h3 class="kotbo-section-card__title">{{ title }}</h3>
       {%- if description %}<p class="kotbo-section-card__desc">{{ description }}</p>{% endif %}
     </div></div>
@@ -53,8 +53,10 @@
 <span class="badge badge-{{ variant }}">{{ label }}</span>
 {%- endcomponent kotbo.badge %}
 
-{% component kotbo.callout(variant: string = "info", title: string = "") -%}
+{% component kotbo.callout(variant: string = "info", title: string = "", icon: string = "") -%}
+{%- set default_icons = {"info": "info", "success": "check", "warning": "warning", "danger": "error"} -%}
 <div class="callout callout--{{ variant }}" role="{% if variant == "danger" or variant == "warning" %}alert{% else %}status{% endif %}">
+  <span class="callout__icon" aria-hidden="true">{% if icon %}{{ kotbo_icon(name=icon, size=16) }}{% else %}{{ kotbo_icon(name=default_icons[variant], size=16) }}{% endif %}</span>
   <div class="callout__body">
     {%- if title %}<p class="callout__title">{{ title }}</p>{% endif %}
     <div class="callout__text">{{ body }}</div>
@@ -62,8 +64,9 @@
 </div>
 {%- endcomponent kotbo.callout %}
 
-{% component kotbo.stat_tile(label: string, value) -%}
+{% component kotbo.stat_tile(label: string, value, icon: string = "") -%}
 <div class="kotbo-stat-tile">
+  {%- if icon %}<div class="kotbo-stat-tile__icon">{{ kotbo_icon(name=icon, size=20) }}</div>{% endif %}
   <div class="kotbo-stat-tile__body">
     <span class="kotbo-stat-tile__value">{{ value }}</span>
     <span class="kotbo-stat-tile__label">{{ label }}</span>
@@ -71,8 +74,9 @@
 </div>
 {%- endcomponent kotbo.stat_tile %}
 
-{% component kotbo.empty_state(title: string, description: string = "") -%}
+{% component kotbo.empty_state(title: string, description: string = "", icon: string = "") -%}
 <div class="kotbo-empty">
+  {%- if icon %}<div class="kotbo-empty__icon">{{ kotbo_icon(name=icon, size=22) }}</div>{% endif %}
   <p class="kotbo-empty__title">{{ title }}</p>
   {%- if description %}<p class="kotbo-empty__desc">{{ description }}</p>{% endif %}
 </div>
@@ -94,14 +98,14 @@
   <div role="dialog" aria-modal="true" aria-labelledby="{{ id }}-title" tabindex="-1" class="kotbo-modal__panel kotbo-modal__panel--{{ size }}">
     <header class="kotbo-modal__header">
       <div class="kotbo-modal__titles"><h3 id="{{ id }}-title" class="kotbo-modal__title">{{ title }}</h3></div>
-      <button type="button" class="kotbo-modal__close" aria-label="{{ close_label }}" data-kotbo-close>×</button>
+      <button type="button" class="kotbo-modal__close" aria-label="{{ close_label }}" data-kotbo-close>{{ kotbo_icon(name="x", size=14) }}</button>
     </header>
     <div class="kotbo-modal__body">{{ body }}</div>
   </div>
 </div>
 {%- endcomponent kotbo.modal %}
 
-{# Structure du dashboard. Entrées de `nav` : {label, href, active?, badge?}. #}
+{# Structure du dashboard. Entrées de `nav` : {label, href, icon?, active?, badge?}. #}
 {% component kotbo.shell(brand: string, nav: array, title: string = "", section: string = "Dashboard", username: string = "") -%}
 <a class="skip-link" href="#main-content">Aller au contenu</a>
 <div class="dash-shell">
@@ -110,7 +114,7 @@
     <nav class="dash-sidebar-nav" aria-label="{{ section }}">
       <span class="dash-nav-group-label">{{ section }}</span>
       {%- for item in nav %}
-      <a href="{{ item.href }}" class="dash-nav-item{% if item.active is defined and item.active %} dash-nav-item--active{% endif %}"{% if item.active is defined and item.active %} aria-current="page"{% endif %}><span class="dash-nav-label">{{ item.label }}</span>{% if item.badge is defined and item.badge %}<span class="dash-nav-badge">{{ item.badge }}</span>{% endif %}</a>
+      <a href="{{ item.href }}" class="dash-nav-item{% if item.active is defined and item.active %} dash-nav-item--active{% endif %}"{% if item.active is defined and item.active %} aria-current="page"{% endif %}>{% if item.icon is defined and item.icon %}{{ kotbo_icon(name=item.icon, size=18) }}{% endif %}<span class="dash-nav-label">{{ item.label }}</span>{% if item.badge is defined and item.badge %}<span class="dash-nav-badge">{{ item.badge }}</span>{% endif %}</a>
       {%- endfor %}
     </nav>
   </aside>
@@ -126,3 +130,84 @@
   </div>
 </div>
 {%- endcomponent kotbo.shell %}
+
+{% component kotbo.icon(name: string, size: integer = 24) -%}
+{{ kotbo_icon(name=name, size=size) }}
+{%- endcomponent kotbo.icon %}
+
+{# Graphique Chart.js : `data` = {labels, datasets: [{label, data}]}. Le tableau sert aux lecteurs d'écran. #}
+{% component kotbo.chart(data: map, label: string, type: string = "line", height: integer = 300, options: map = {}) -%}
+<div class="chart-container" style="height: {{ height }}px"><canvas aria-hidden="true" data-kotbo-chart="{{ {"type": type, "data": data, "options": options} | kotbo_json }}"></canvas></div>
+<div class="sr-only"><table>
+  <caption>{{ label }}</caption>
+  <thead><tr><th scope="col">Libellé</th>{% for set in data.datasets %}<th scope="col">{{ set.label | default(value=loop.index) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {%- for row in data.labels %}
+    {%- set index = loop.index0 %}
+    <tr><th scope="row">{{ row }}</th>{% for set in data.datasets %}<td>{{ set.data[index] }}</td>{% endfor %}</tr>
+  {%- endfor %}
+  </tbody>
+</table></div>
+{%- endcomponent kotbo.chart %}
+
+{# Série temporelle. `main` = {label, values, color?} ; `stacks` = liste de la même forme.
+   `mode` : line, bar, stacked (aires empilées) ou lines. #}
+{% component kotbo.time_series(labels: array, label: string, mode: string = "line", main: map = {}, previous: map = {}, smoothed: map = {}, projection: map = {}, stacks: array = [], height: integer = 280, unit: string = "") -%}
+{%- set series = {"labels": labels, "mode": mode, "main": main, "previous": previous, "smoothed": smoothed, "projection": projection, "stacks": stacks, "unit": unit} -%}
+<div class="chart-container" style="height: {{ height }}px"><canvas aria-hidden="true" data-kotbo-series="{{ series | kotbo_json }}"></canvas></div>
+{%- set columns = stacks %}
+{%- if columns | length == 0 and main.values is defined %}{% set columns = [main] %}{% endif %}
+<div class="sr-only"><table>
+  <caption>{{ label }}</caption>
+  <thead><tr><th scope="col">Libellé</th>{% for set in columns %}<th scope="col">{{ set.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {%- for row in labels %}
+    {%- set index = loop.index0 %}
+    <tr><th scope="row">{{ row }}</th>{% for set in columns %}<td>{{ set.values[index] }}</td>{% endfor %}</tr>
+  {%- endfor %}
+  </tbody>
+</table></div>
+{%- endcomponent kotbo.time_series %}
+
+{# `items` = liste de {label, value, display?, sub?, color?}. #}
+{% component kotbo.bar_list(items: array, color: string = "var(--series-1)", empty: string = "") -%}
+{%- if items | length == 0 -%}
+<p class="bar-empty">{{ empty }}</p>
+{%- else -%}
+{%- set_global scale = 1 -%}
+{%- for item in items %}{% if item.value > scale %}{% set_global scale = item.value %}{% endif %}{% endfor -%}
+<ul class="bar-list">
+{%- for item in items %}
+  <li><div class="bar-row">
+    <span class="bar-row__content">
+      <span class="bar-row__head"><span class="bar-row__label">{{ item.label }}</span>{% if item.sub is defined %}<span class="bar-row__sub">{{ item.sub }}</span>{% endif %}</span>
+      <span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: {{ item.value * 100 / scale }}%; background: {% if item.color is defined %}{{ item.color }}{% else %}{{ color }}{% endif %};"></span></span>
+    </span>
+    <span class="bar-row__val">{% if item.display is defined %}{{ item.display }}{% else %}{{ item.value }}{% endif %}</span>
+  </div></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+{%- endcomponent kotbo.bar_list %}
+
+{# `segments` = liste de {label, value, color}. #}
+{% component kotbo.share_bar(segments: array, columns: integer = 3, show_counts: bool = false) -%}
+{%- set_global total = 0 -%}
+{%- for segment in segments %}{% set_global total = total + segment.value %}{% endfor -%}
+<div class="share-wrap">
+  <div class="share-bar" aria-hidden="true">
+  {%- if total == 0 %}<span class="share-bar__empty"></span>{% else %}
+    {%- for segment in segments %}{% if segment.value > 0 %}<span class="share-bar__segment" style="flex: {{ segment.value }} 1 0; background: {{ segment.color }};"></span>{% endif %}{% endfor %}
+  {%- endif %}
+  </div>
+  <ul class="share-legend" style="--cols: {{ columns }};">
+  {%- for segment in segments %}
+    <li class="share-legend__item"><span class="share-legend__dot" style="background: {{ segment.color }};"></span><span class="share-legend__label">{{ segment.label }}</span><span class="share-legend__pct">{% if total == 0 %}0{% else %}{{ (segment.value * 100 / total) | round | int }}{% endif %} %</span>{% if show_counts %}<span class="share-legend__count">{{ segment.value }}</span>{% endif %}</li>
+  {%- endfor %}
+  </ul>
+</div>
+{%- endcomponent kotbo.share_bar %}
+
+{% component kotbo.sparkline(values: array, color: string = "var(--series-1)", width: integer = 72, height: integer = 22) -%}
+{{ kotbo_spark(values=values, color=color, width=width, height=height) }}
+{%- endcomponent kotbo.sparkline %}
