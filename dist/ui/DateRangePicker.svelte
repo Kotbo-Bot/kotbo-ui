@@ -307,7 +307,9 @@
     --drp-tint: color-mix(in srgb, var(--color-primary) 14%, transparent);
     display: flex;
     gap: 0.75rem;
-    width: min(35rem, 100%);
+    /* Largeur ferme : en pourcentage, une bulle en max-content tasserait les jours. */
+    width: 35rem;
+    max-width: 100%;
     padding: 0.75rem;
     box-sizing: border-box;
     color: var(--color-on-surface, var(--on-surface));

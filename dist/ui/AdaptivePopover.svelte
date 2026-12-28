@@ -145,6 +145,11 @@
     animation: adaptive-popover-in 240ms cubic-bezier(0.34, 1.45, 0.5, 1);
   }
 
+  /* Le calendrier à deux colonnes dépasse le plafond des menus. */
+  .adaptive-popover__panel:has(:global(.drp)) {
+    max-width: calc(100vw - 2rem);
+  }
+
   @keyframes adaptive-popover-in {
     from {
       opacity: 0;
