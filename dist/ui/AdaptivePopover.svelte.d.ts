@@ -12,6 +12,10 @@ type Props = {
     immersive?: boolean;
     /** Ouvert ou non ; liable pour piloter le popover de l'extérieur. */
     open?: boolean;
+    /** Bouton inactif ; un panneau ouvert se ferme. */
+    disabled?: boolean;
+    /** Infobulle du bouton (`title` est déjà le titre de la feuille). */
+    hint?: string;
     /** Remplace le contenu du bouton (le chevron reste). */
     trigger?: Snippet<[{
         open: boolean;

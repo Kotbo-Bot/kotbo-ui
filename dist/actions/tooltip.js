@@ -1,8 +1,9 @@
 /**
  * Bulles d'aide aux couleurs du thème, à la place des `title` natifs.
  * Posée sur un conteneur : couvre ses `[title]` et ses boutons à icône seule.
+ * `delay` : attente avant l'apparition, en millisecondes.
  */
-export function tooltips(root) {
+export function tooltips(root, { delay = 350 } = {}) {
     let target = null;
     let title = null;
     let bubble = null;
@@ -41,7 +42,7 @@ export function tooltips(root) {
             const below = rect.bottom + 8;
             bubble.style.top = `${below + height > window.innerHeight - 8 ? rect.top - 8 - height : below}px`;
             bubble.style.left = `${Math.max(8, Math.min(rect.left + (rect.width - width) / 2, window.innerWidth - width - 8))}px`;
-        }, 350);
+        }, delay);
     }
     const over = (event) => event.pointerType === 'mouse' && show(event);
     const focus = (event) => event.target.matches(':focus-visible') && show(event);

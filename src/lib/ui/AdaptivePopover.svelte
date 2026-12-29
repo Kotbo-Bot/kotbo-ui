@@ -23,6 +23,10 @@
     immersive?: boolean;
     /** Ouvert ou non ; liable pour piloter le popover de l'extérieur. */
     open?: boolean;
+    /** Bouton inactif ; un panneau ouvert se ferme. */
+    disabled?: boolean;
+    /** Infobulle du bouton (`title` est déjà le titre de la feuille). */
+    hint?: string;
     /** Remplace le contenu du bouton (le chevron reste). */
     trigger?: Snippet<[{ open: boolean }]>;
     children: Snippet<[() => void]>;
@@ -36,6 +40,8 @@
     sheetStart = 'full',
     immersive = false,
     open = $bindable(false),
+    disabled = false,
+    hint,
     trigger,
     children,
   }: Props = $props();
@@ -49,6 +55,10 @@
     open = false;
     button?.focus();
   }
+
+  $effect(() => {
+    if (disabled) open = false;
+  });
 
   $effect(() => {
     if (!open || $isPhone) return;
@@ -74,6 +84,8 @@
     bind:this={button}
     type="button"
     class={triggerClass}
+    title={hint}
+    {disabled}
     aria-haspopup="dialog"
     aria-expanded={open}
     aria-controls={open && !$isPhone ? id : undefined}
