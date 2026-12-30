@@ -35,6 +35,7 @@ import {
 | `Segmented` | Choix exclusif `radiogroup` avec navigation aux flèches | `options`, `value`, `onchange`, `label`, `stretch` |
 | `SlidingTabs` | `Segmented` à pastille glissante (`now`, `dot`, `sub`, `stacked`) | `options`, `value`, `onchange`, `label`, `stretch`, `stacked` |
 | `DrillNav` | Barre à deux niveaux : catégories (les autres sous « Plus »), puis les vues de la catégorie ouverte | `categories`, `active`, `onselect`, `views`, `view`, `onview`, `label`, `moreLabel`, `backLabel` |
+| `Timeline` | Frise verticale : points ou pastilles à texte, avec titre, date, paragraphe, image ou contenu libre | `items`, `label`, snippet `children(item, index)` |
 | `BottomSheet` | Feuille mobile aimantée (crans full/half, tirer pour fermer, mode `immersive`) | `open`, `title`, `subtitle`, `start`, `immersive`, `onclose`, `header`, `children`, `footer` |
 | `AdaptivePopover` | Bouton + panneau : popover ancré, ou BottomSheet sur téléphone (`isPhone`). Échap/clic dehors ferment, focus rendu au bouton | `label`, `title`, `triggerClass`, `align`, `sheetStart`, `immersive`, `open` (bindable), `disabled`, `hint` (infobulle du bouton), `trigger`, `children(close)` |
 | `KotboMark` | Logo avec halo optionnel (respecte `prefers-reduced-motion`) | `size`, `halo`, `src`, `alt` |
