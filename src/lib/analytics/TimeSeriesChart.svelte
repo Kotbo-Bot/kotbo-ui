@@ -22,6 +22,7 @@
     markers = [],
     format = (v: number) => String(v),
     height = 280,
+    spanGaps = true,
     onselect,
   }: {
     labels: string[];
@@ -34,6 +35,8 @@
     markers?: ChartMarker[];
     format?: (value: number) => string;
     height?: number;
+    /** `false` laisse un trou là où il manque des valeurs, au lieu de relier les voisines. */
+    spanGaps?: boolean;
     onselect?: (index: number) => void;
   } = $props();
 
@@ -135,11 +138,14 @@
         borderWidth: faded ? 1.5 : 2,
         backgroundColor: alpha(main.color, faded ? 0.04 : 0.12),
         fill: 'origin',
-        pointRadius: 0,
+        // Entre deux trous, une valeur seule n'a pas de trait : sans point elle serait invisible.
+        pointRadius: spanGaps
+          ? 0
+          : main.values.map((v, i) => (v !== null && main.values[i - 1] == null && main.values[i + 1] == null ? 3 : 0)),
         pointHoverRadius: 4,
         pointBackgroundColor: main.color,
         tension: 0.25,
-        spanGaps: true,
+        spanGaps,
         order: 3,
       });
     }
@@ -155,7 +161,7 @@
         pointHoverRadius: 4,
         fill: false,
         tension: 0.35,
-        spanGaps: true,
+        spanGaps,
         order: 2,
       });
     }

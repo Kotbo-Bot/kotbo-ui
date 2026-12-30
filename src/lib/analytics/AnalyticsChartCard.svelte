@@ -70,6 +70,7 @@
     smoothingWindowSize = 7,
     autoScaleSpark = false,
     smoothable = true,
+    spanGaps = true,
     markers = [],
     facts = undefined,
     tableHeaders = undefined,
@@ -102,6 +103,8 @@
     autoScaleSpark?: boolean;
     /** `false` retire le bouton « Lissage ». Pour le sélecteur de vue, passer `views={[]}`. */
     smoothable?: boolean;
+    /** `false` laisse un trou dans la courbe les jours sans valeur (`null`). */
+    spanGaps?: boolean;
     markers?: ChartMarker[];
     facts?: AnalyticsFact[];
     tableHeaders?: string[];
@@ -451,6 +454,7 @@
         projection={chartProjection}
         {markers}
         format={formatVal}
+        {spanGaps}
         {height}
         onselect={onChartSelect}
       />
