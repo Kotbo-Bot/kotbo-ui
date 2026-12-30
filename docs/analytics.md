@@ -36,6 +36,9 @@ Carte composite complète pilotant :
 - `periodOptions`, `period`, `onPeriodChange`
 - `views`, `bind:view`, `compare`, `onToggleCompare`
 - `bind:smooth`, `bind:showForecast`, `smoothingWindowSize`, `autoScaleSpark`
+- `smoothable` (`true` par défaut)
+- `spanGaps` (`true` par défaut) : `false` laisse un trou les jours sans valeur au lieu de relier les voisins
+- Pour une carte dépouillée : `views={[]}` (pas de sélecteur de vue), `smoothable={false}`, `facts={[]}` (pas de grille de faits), sans `onToggleCompare`, et `canForecast: false` sur les métriques
 - `markers: ChartMarker[]`, `facts: AnalyticsFact[]`
 - `tableHeaders`, `tableRows`
 - `storageKey` (persistance locale de `{ view, smooth, forecast }`)

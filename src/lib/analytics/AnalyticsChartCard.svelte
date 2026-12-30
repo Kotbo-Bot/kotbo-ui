@@ -69,6 +69,8 @@
     showForecast = $bindable(false),
     smoothingWindowSize = 7,
     autoScaleSpark = false,
+    smoothable = true,
+    spanGaps = true,
     markers = [],
     facts = undefined,
     tableHeaders = undefined,
@@ -99,6 +101,10 @@
     showForecast?: boolean;
     smoothingWindowSize?: number;
     autoScaleSpark?: boolean;
+    /** `false` retire le bouton « Lissage ». Pour le sélecteur de vue, passer `views={[]}`. */
+    smoothable?: boolean;
+    /** `false` laisse un trou dans la courbe les jours sans valeur (`null`). */
+    spanGaps?: boolean;
     markers?: ChartMarker[];
     facts?: AnalyticsFact[];
     tableHeaders?: string[];
@@ -213,7 +219,7 @@
   });
 
   const chartSmoothed = $derived.by(() => {
-    if (!smooth || !metric || isCustomView || view === 'bar') return null;
+    if (!smoothable || !smooth || !metric || isCustomView || view === 'bar') return null;
     const ma = movingAverage(metric.values, smoothingWindowSize);
     return {
       label: msgs.anx_series_smoothed(),
@@ -324,62 +330,68 @@
       {/if}
     </div>
 
-    <div class="chart-card__tools">
-      <div class="icon-group" role="group" aria-label={msgs.anx_view_label()}>
-        {#each resolvedViews as option (option.id)}
-          <button
-            type="button"
-            class="icon-group__btn"
-            aria-pressed={view === option.id}
-            aria-label={option.label}
-            title={option.label}
-            disabled={option.disabled}
-            onclick={() => (view = option.id)}
-          >
-            <Papicon icon={option.icon} size={16} />
-          </button>
-        {/each}
+    {#if resolvedViews.length > 0}
+      <div class="chart-card__tools">
+        <div class="icon-group" role="group" aria-label={msgs.anx_view_label()}>
+          {#each resolvedViews as option (option.id)}
+            <button
+              type="button"
+              class="icon-group__btn"
+              aria-pressed={view === option.id}
+              aria-label={option.label}
+              title={option.label}
+              disabled={option.disabled}
+              onclick={() => (view = option.id)}
+            >
+              <Papicon icon={option.icon} size={16} />
+            </button>
+          {/each}
+        </div>
       </div>
-    </div>
+    {/if}
   </div>
 
-  <div class="chart-card__layers">
-    <button
-      type="button"
-      class="filter-pill"
-      aria-pressed={smooth}
-      disabled={layersDisabled || view === 'bar'}
-      onclick={() => (smooth = !smooth)}
-    >
-      {msgs.anx_opt_smooth()}
-    </button>
-    {#if onToggleCompare}
-      <button
-        type="button"
-        class="filter-pill"
-        aria-pressed={compare}
-        disabled={isCustomView}
-        onclick={onToggleCompare}
-      >
-        {msgs.anx_opt_previous()}
-      </button>
-    {/if}
-    {#if metric && metric.canForecast !== false}
-      <button
-        type="button"
-        class="filter-pill"
-        aria-pressed={showForecast && forecastAllowed}
-        disabled={layersDisabled || view === 'bar' || !forecastAllowed}
-        title={forecastAllowed ? undefined : msgs.anx_forecast_unavailable()}
-        onclick={() => (showForecast = !showForecast)}
-      >
-        {msgs.anx_opt_forecast()}
-      </button>
-    {/if}
-    {#if layersExtra}
-      {@render layersExtra()}
-    {/if}
-  </div>
+  {#if smoothable || onToggleCompare || layersExtra || (metric && metric.canForecast !== false)}
+    <div class="chart-card__layers">
+      {#if smoothable}
+        <button
+          type="button"
+          class="filter-pill"
+          aria-pressed={smooth}
+          disabled={layersDisabled || view === 'bar'}
+          onclick={() => (smooth = !smooth)}
+        >
+          {msgs.anx_opt_smooth()}
+        </button>
+      {/if}
+      {#if onToggleCompare}
+        <button
+          type="button"
+          class="filter-pill"
+          aria-pressed={compare}
+          disabled={isCustomView}
+          onclick={onToggleCompare}
+        >
+          {msgs.anx_opt_previous()}
+        </button>
+      {/if}
+      {#if metric && metric.canForecast !== false}
+        <button
+          type="button"
+          class="filter-pill"
+          aria-pressed={showForecast && forecastAllowed}
+          disabled={layersDisabled || view === 'bar' || !forecastAllowed}
+          title={forecastAllowed ? undefined : msgs.anx_forecast_unavailable()}
+          onclick={() => (showForecast = !showForecast)}
+        >
+          {msgs.anx_opt_forecast()}
+        </button>
+      {/if}
+      {#if layersExtra}
+        {@render layersExtra()}
+      {/if}
+    </div>
+  {/if}
 
   {#if beforePlot}
     {@render beforePlot()}
@@ -442,6 +454,7 @@
         projection={chartProjection}
         {markers}
         format={formatVal}
+        {spanGaps}
         {height}
         onselect={onChartSelect}
       />
