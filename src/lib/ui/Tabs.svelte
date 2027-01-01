@@ -69,7 +69,7 @@
       id="{uid}-{tab.id}"
       data-tab={tab.id}
       aria-selected={selected}
-      tabindex={selected ? 0 : -1}
+      tabindex={selected || (tab === tabs[0] && !tabs.some((t) => t.id === active)) ? 0 : -1}
       disabled={tab.disabled}
       class="tab-button {selected ? 'active' : ''}"
       onclick={() => select(tab)}
