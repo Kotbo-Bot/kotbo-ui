@@ -34,8 +34,10 @@ import {
 | `ListRow` | Ligne d'un `ListGroup` ; toute la ligne est cliquable avec `href` ou `onclick` (sans réglage interactif dans `children` dans ce cas) | `label`, `description`, `icon`, `media`, `href`, `onclick`, `external`, `danger`, `stacked`, `children` |
 | `Segmented` | Choix exclusif `radiogroup` avec navigation aux flèches | `options`, `value`, `onchange`, `label`, `stretch` |
 | `SlidingTabs` | `Segmented` à pastille glissante (`now`, `dot`, `sub`, `stacked`) | `options`, `value`, `onchange`, `label`, `stretch`, `stacked` |
+| `DrillNav` | Barre à deux niveaux : catégories (les autres sous « Plus »), puis les vues de la catégorie ouverte | `categories`, `active`, `onselect`, `views`, `view`, `onview`, `label`, `moreLabel`, `backLabel` |
+| `Timeline` | Frise verticale : points ou pastilles à texte, avec titre, date, paragraphe, image ou contenu libre | `items`, `label`, snippet `children(item, index)` |
 | `BottomSheet` | Feuille mobile aimantée (crans full/half, tirer pour fermer, mode `immersive`) | `open`, `title`, `subtitle`, `start`, `immersive`, `onclose`, `header`, `children`, `footer` |
-| `AdaptivePopover` | Bouton + panneau : popover ancré, ou BottomSheet sur téléphone (`isPhone`). Échap/clic dehors ferment, focus rendu au bouton | `label`, `title`, `triggerClass`, `align`, `sheetStart`, `immersive`, `open` (bindable), `trigger`, `children(close)` |
+| `AdaptivePopover` | Bouton + panneau : popover ancré, ou BottomSheet sur téléphone (`isPhone`). Échap/clic dehors ferment, focus rendu au bouton | `label`, `title`, `triggerClass`, `align`, `sheetStart`, `immersive`, `open` (bindable), `disabled`, `hint` (infobulle du bouton), `trigger`, `children(close)` |
 | `KotboMark` | Logo avec halo optionnel (respecte `prefers-reduced-motion`) | `size`, `halo`, `src`, `alt` |
 | `StatTile` | Tuile KPI simple (icône, valeur, libellé) | `icon`, `tone` ou `variant` (`primary \| success \| warning \| danger \| neutral`), `value`, `label` |
 | `Menu` | Menu contextuel téléporté dans `document.body` (`use:portal`) avec positionnement adaptatif | `items: MenuItem[]`, `label`, `icon`, `text` |
@@ -105,5 +107,5 @@ Pour que les tests unitaires (`bun test`) et utilitaires TypeScript fonctionnent
 > **Notes** :
 > - `toast.undoable(message, { commit, onUndo, onError, quietError, duration })` lance `commit()` à l'expiration de la bulle ou si l'utilisateur la ferme sans cliquer sur « Annuler ».
 > - `unsavedChanges.setTracker(fn)` permet à l'application hôte (comme Kotbo) de brancher sa télémétrie sur `save`, `save_failed` et `discard`.
-> - `use:tooltips` se pose sur un conteneur : ses `[title]` et ses boutons à icône seule prennent une bulle stylée (`.app-tooltip`, dans les styles de la lib).
+> - `use:tooltips` se pose sur un conteneur : ses `[title]` et ses boutons à icône seule prennent une bulle stylée (`.app-tooltip`, dans les styles de la lib). Délai réglable : `use:tooltips={{ delay: 150 }}` (350 ms par défaut).
 > - `use:floatingPanel={{ anchor }}` sort un panneau dans `<body>` et le garde collé à son ancre, sans le laisser rogner ni sortir de l’écran.
